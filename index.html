@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Glitter Rounds</title>
+<meta name="description" content="A glittery 12-week planner for night owls and early birds. Finish small actions, fill the bottle, collect charms.">
+<meta property="og:title" content="Glitter Rounds"><meta property="og:description" content="A glittery 12-week planner for night owls and early birds. Finish small actions, fill the bottle, collect charms.">
+<meta name="theme-color" content="#00666b">
+<link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="manifest" href="manifest.webmanifest">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Monoton&family=Montserrat:wght@300;500;600;700&family=Tilt+Neon&display=swap">
+<style>
+[data-look=day] .nt,[data-look=night] .dy{display:none}
+:root{--pop:#b57bf0;--popbar:#35b9bb;--neonsh:#4a0006;--bg:#a1060f;--ink:#fff;--soft:#f0c79a;--card:#f7f2e8;--line:#e0a0a0;--red:#0a0607;--sun:#c9da12;--go:#c9da12;--goink:#120a0a;--band:#7d030a;--sh:#2a000466;--lilac:#b57bf0}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Montserrat,"Century Gothic",Futura,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:Montserrat,"Century Gothic",Futura,sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,46px)}h2{font-size:26px}h3{font-size:19px}
+p{margin:0}.soft{color:var(--soft)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+[hidden]{display:none!important}
+header{position:sticky;top:0;z-index:5;background:var(--red);color:#fff;padding:0 max(3vw,8px);display:flex;gap:4px;align-items:center;justify-content:center}
+nav{display:flex;flex:1;max-width:640px;justify-content:space-between}
+nav a{color:#fff;text-decoration:none;font-size:17px;padding:14px clamp(6px,2vw,18px);font-weight:600;border-bottom:4px solid transparent}
+nav a[aria-current]{border-color:var(--sun)}
+header :focus-visible{outline-color:#fff;outline-offset:-4px}
+#snd,#look{width:44px;height:44px;flex:none}#snd svg,#look svg{display:block;margin:auto}
+main{overflow-x:clip;max-width:1160px;margin:auto;padding:clamp(20px,3vw,40px) max(4vw,16px) 90px}
+.today{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,60px);align-items:start}
+.today>.mach{position:sticky;top:72px}
+.machine{position:relative;aspect-ratio:400/620;max-width:min(440px,calc((100vh - 180px)*.645));margin:auto}
+.machine svg,.machine canvas{position:absolute;display:block}
+.machine canvas{left:20.67%;top:34.3%;width:58.67%;height:37.85%;cursor:pointer;touch-action:manipulation}
+#knob{position:absolute;left:40.5%;top:74.5%;width:19%;aspect-ratio:1;border-radius:50%}
+#knob svg{inset:0;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,1.6,.5,1)}
+#knob.on{animation:wob 1.4s infinite}
+@keyframes wob{0%,70%,100%{transform:none}76%,88%{transform:rotate(-13deg)}82%,94%{transform:rotate(13deg)}}
+.pay{text-align:center;margin-top:12px;display:grid;gap:8px;justify-items:center}
+.btn{background:var(--go);color:var(--goink);border-radius:99px;min-height:48px;padding:10px 24px;font-weight:600;box-shadow:0 4px 0 light-dark(#6d0620,#b3707b);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(4px);box-shadow:none}
+.lite{border:2px solid var(--ink);border-radius:99px;min-height:44px;padding:6px 16px;font-weight:600}
+.lite:hover,.chip:hover{background:var(--band)}
+.link{text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 6px;color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.stats{margin:10px 0 20px;display:flex;flex-wrap:wrap;gap:4px 22px}
+.stats b{font:400 22px Montserrat,"Century Gothic",sans-serif}
+ul{list-style:none;margin:0;padding:0}
+.list li{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:20px;padding:8px 14px 8px 8px;margin-bottom:10px}
+.list li>span{flex:1;overflow-wrap:anywhere}.list small{display:inline-block;width:100%;font-size:14px;color:var(--soft)}
+.list li.done>span{opacity:.65;text-decoration:line-through;text-decoration-thickness:2px}.list li.done small{text-decoration:none}
+.ball{--c:#888;width:48px;height:48px;flex:none;border-radius:50%;border:4px solid var(--c);display:grid;place-items:center;transition:transform .15s}
+.ball:hover{transform:scale(1.08)}.ball:active{transform:scale(.82)}
+.ball[aria-pressed=true]{background:radial-gradient(circle at 32% 28%,#fff 0 9%,transparent 11%),radial-gradient(circle at 60% 70%,transparent 40%,#0003 75%),var(--c)}
+.ball:disabled{opacity:.35;cursor:default;transform:none}
+.x{width:44px;height:44px;flex:none;font-size:24px;line-height:1;color:var(--soft)}
+.add{display:flex;gap:8px;margin:14px 0 26px}
+input,select,textarea{background:var(--card);border:2px solid var(--line);border-radius:14px;min-height:46px;padding:8px 14px;font-size:16px;width:100%}
+input::placeholder,textarea::placeholder{color:var(--soft);opacity:.85}
+.focus{background:var(--sun);color:#3b0714;border-radius:28px;padding:20px;--ink:#3b0714;--soft:#4d2530;--band:#d3e8ed;--card:#f4fbfc;--line:#6d9fae;--go:#3b0714;--goink:#fff}
+.focus .btn{box-shadow:0 4px 0 #0005}
+.focus .big{font-size:58px;font-variant-numeric:tabular-nums}
+.track{height:18px;border-radius:9px;background:#fff8;overflow:hidden;margin:12px 0}.track i{display:block;height:100%;background:var(--red);border-radius:9px}
+.chip{border:2px solid var(--ink);border-radius:99px;min-height:44px;padding:4px 14px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}.focus .chip[aria-pressed=true]{color:#fff}
+.note{background:var(--band);border-radius:18px;padding:12px 16px;margin-bottom:16px}
+section{margin-top:38px}.jars button{white-space:nowrap;font-size:15px}.welcome .preset{grid-template-columns:repeat(2,minmax(0,1fr))}
+.act{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,392px);gap:6px 20px;align-items:center;padding:10px 0;border-top:2px solid var(--line)}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));justify-items:center;text-align:center}
+.days .ball{width:min(44px,100%);height:auto;aspect-ratio:1}
+.days .ball.off:not([aria-pressed=true]){border-style:dotted;border-width:3px;opacity:.75}
+.days b.now{background:var(--ink);color:var(--bg);border-radius:12px;padding:2px 8px}
+.days b{font-size:14px;line-height:1.25}
+.dot{display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--c);vertical-align:-2px;margin-right:6px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px}.three label,.goal label{display:grid;gap:4px}
+textarea{resize:vertical;min-height:96px}
+.jars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 14px;margin:24px 0}
+.jars button{display:block;text-align:center;border-radius:18px;padding:8px 4px}.jars button.now{background:var(--sun);color:#3b0714}
+.jars svg{display:block;width:100%;max-width:130px;margin:auto}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;margin-top:16px}.bar div{grid-column:1/-1;height:22px;border-radius:11px;background:var(--band);overflow:hidden}.bar i{display:block;height:100%;border-radius:11px;background:var(--c)}
+.shelf{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px 8px;margin-top:22px}.shelf li{text-align:center;font-size:16px}.shelf svg{display:block;width:100%;max-width:120px;margin:auto}
+.goal{padding:18px}.goal input{background:var(--bg)}
+.goal .act{grid-template-columns:minmax(0,1fr) auto 44px}
+.wd{display:flex;gap:4px}.wd button{width:36px;height:44px;border-radius:12px;background:var(--bg);font-weight:600}.wd button[aria-pressed=true]{background:var(--c);color:#fff}
+.preset{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}.preset button{background:var(--card);border-radius:22px;padding:14px 10px;font-weight:600;min-height:64px}.preset button:hover{background:var(--sun);color:#3b0714}
+dialog{border:0;border-radius:32px;background:var(--sun);color:#3b0714;padding:28px;width:min(400px,92vw);text-align:center;--go:#b30f33;--goink:#fff}
+dialog::backdrop{background:#3b0714b8}dialog svg{width:220px;max-width:100%;display:block;margin:0 auto 8px}
+.cap{display:block;margin:auto}.cap svg{animation:wob 1s infinite}
+.pop{animation:pop .5s cubic-bezier(.3,1.8,.5,1)}@keyframes pop{from{transform:perspective(700px) rotateX(-90deg)}}
+#toast{width:max-content;position:fixed;left:50%;bottom:20px;translate:-50%;background:#3b0714;color:#fff;border:2px solid #f4b8c0;border-radius:99px;padding:8px 20px;z-index:20;max-width:92vw;display:flex;gap:12px;align-items:center}
+#toast button{color:var(--sun);font-weight:600;min-height:36px;text-decoration:underline}
+header{border-bottom:3px solid #d6a67a}.list li,.goal,.focus,.preset button,.note,dialog{box-shadow:4px 5px 0 var(--sh)}.list li,.note{border-radius:10px}.goal,.focus{border-radius:16px}.preset button{border-radius:12px;font-size:17px}dialog{border-radius:0;border:2px solid #0a0607;overflow:visible;background:var(--lilac);padding-top:62px}dialog::before{content:'your_capsule.exe';position:absolute;inset:0 0 auto;height:40px;background:#c9da12;border-bottom:2px solid #0a0607;font-weight:700;text-align:left;padding:7px 14px}
+.ball{border-color:light-dark(var(--c),color-mix(in srgb,var(--c),#fff 38%))}
+.scene .lay{position:absolute;inset:0;transform-origin:50% 97%}.lay svg{width:100%;height:100%;overflow:visible}
+.open .lay{animation:unfold .75s cubic-bezier(.3,1.5,.5,1) both}.open .l2{animation-delay:.22s}.open .l3{animation-delay:.44s}
+@keyframes unfold{from{transform:perspective(900px) rotateX(-88deg)}to{transform:perspective(900px) rotateX(0)}}
+
+.sw{width:44px;height:44px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 2px var(--line)}.sw[aria-pressed=true]{box-shadow:0 0 0 4px var(--ink)}
+.pop{transform-origin:50% 100%}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+.fly{position:fixed;z-index:29;border-radius:50%;width:34px;height:34px;left:0;top:0;pointer-events:none}
+.v{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+body{color-scheme:light}
+h1{text-transform:uppercase;font-weight:300;font-size:clamp(30px,4.4vw,46px);letter-spacing:.01em;padding-bottom:22px;position:relative;margin-bottom:14px}
+h1::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;border-top:2px solid #fff;border-bottom:5px solid #fff}
+h2{font-weight:600;font-size:22px}.stats b{font-weight:700;font-size:20px;color:var(--sun)}
+.win{--ink:#170c0c;--soft:#6d3f35;--bg:#e2d9c9;--card:#fffdf8;--line:#b9a894;--band:#d8ccb9;background:#ece4d6;color:var(--ink);border:2px solid #0a0607;box-shadow:7px 7px 0 var(--sh);padding:16px;margin-top:20px}
+.win::before{content:attr(data-t);display:block;margin:-16px -16px 16px;padding:7px 14px;font-weight:700;font-size:15px;border-bottom:2px solid #0a0607;background:linear-gradient(#0a0607,#0a0607) right 14px center/14px 14px no-repeat,linear-gradient(#0a0607,#0a0607) right 38px center/14px 3px no-repeat,var(--t,#c9da12)}
+.win.l{--t:#b57bf0}.win.t{--t:#35b9bb}
+.win .list li,.win .goal{box-shadow:none}.list li,.note,.goal,.focus,.preset button{border-radius:0}.list li{border:2px solid #0a060722}.win .add{margin-bottom:0}
+.btn,.lite,.chip,.wd button{border-radius:4px}.btn{box-shadow:4px 4px 0 #0a0607;border:2px solid #0a0607}.btn:active{transform:translate(4px,4px)}.focus .btn{box-shadow:4px 4px 0 #0a060766}
+input,select,textarea{border-radius:0;color:#170c0c}input::placeholder,textarea::placeholder{color:#6d3f35}
+.preset button{background:#ece4d6;color:#170c0c;border:2px solid #0a0607}.preset button:nth-child(3n+2){background:#c9da12}.preset button:nth-child(4n+3){background:#b57bf0}
+.focus{background:#35b9bb;--bg:#35b9bb;--sun:#c9da12;--card:#e9f8f7;--line:#0a0607;--go:#0a0607;--ink:#120a0a;--soft:#06383a;border:2px solid #0a0607;box-shadow:7px 7px 0 var(--sh);margin-top:22px}
+.jars button{border-radius:0}.jars button.now{background:#b57bf0;color:#120a0a}.note{border-left:0;color:#fff}.shelf li{color:#fff}
+.today{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(18px,3vw,44px)}
+.scene{aspect-ratio:1000/1250;max-width:min(620px,calc((100vh - 140px)*.8))}.machine svg.art{inset:0;width:100%;height:100%;overflow:visible}
+.machine canvas{left:73.5%;top:48%;width:22%;height:21.76%}
+#knob{left:28.5%;top:.3%;width:19%;aspect-ratio:19/20;border-radius:0}@keyframes bob{50%{transform:translateY(5px)}}
+[data-nurse]{cursor:pointer}.neon{font-family:"Tilt Neon",Montserrat,sans-serif;fill:#ff8be0;text-anchor:middle}.neon.m{font-family:Monoton,"Tilt Neon",sans-serif}
+.open .it{transform-box:fill-box;transform-origin:50% 90%;animation:up .55s cubic-bezier(.3,1.7,.5,1) both;animation-delay:calc(var(--i)*90ms)}@keyframes up{from{transform:scale(0) rotate(-14deg)}}
+
+.mv,.cur,.arr{transform-box:fill-box;transform-origin:50% 60%}
+.m-a{animation:wa 1.6s steps(1) infinite}.m-b{animation:wa 2.2s steps(1) -.6s infinite}.m-c{animation:wc 1.4s steps(1) infinite}.m-d{animation:wc 1.9s steps(1) -.5s infinite}
+@keyframes wa{0%{transform:rotate(-1.2deg)}25%{transform:rotate(.6deg) translate(1px,-3px)}50%{transform:rotate(1.4deg)}75%{transform:rotate(-.3deg) translate(-2px,2px)}}
+@keyframes wc{0%{transform:rotate(-4deg)}25%{transform:rotate(1deg) translateY(-5px)}50%{transform:rotate(4deg)}75%{transform:rotate(-1deg) translateY(4px)}}
+.m-heart{transform-origin:50% 50%;animation:beat 1.5s steps(1) infinite}@keyframes beat{0%,60%{transform:scale(1)}12%{transform:scale(1.055)}24%{transform:scale(1.01)}36%{transform:scale(1.04)}48%{transform:scale(1.015)}}
+.m-nurse{transform-origin:50% 100%;animation:strutA 1.05s steps(6,jump-none) infinite alternate}@keyframes strutA{from{transform:scale(1.03)}to{transform:scale(.9)}}
+.m-back{transform-origin:50% 100%;animation:strutB 1.05s steps(6,jump-none) infinite alternate}@keyframes strutB{from{transform:scale(.9)}to{transform:scale(1.1) translateX(var(--x))}}
+.slide{animation:slide 1.05s steps(6,jump-none) infinite alternate}@keyframes slide{from{transform:none}to{transform:translateX(var(--x))}}
+.scene .shut{display:inline;opacity:0;animation:auto 6s steps(1) infinite}.scene.wink .shut{animation:none;opacity:1}@keyframes auto{0%,92%{opacity:0}93%,98%{opacity:1}99%{opacity:0}}
+.m-ring{animation:ring 4.5s steps(1) infinite}@keyframes ring{0%,44%,100%{transform:none}2%,10%,18%,28%,36%{transform:rotate(-3.5deg) translate(-3px,-4px)}6%,14%,22%,32%,40%{transform:rotate(3.5deg) translate(3px,1px)}}
+.rings{animation:rings 4.5s steps(1) infinite}@keyframes rings{0%,10%,18%,28%,36%{opacity:1}6%,14%,22%,32%,42%,100%{opacity:0}}
+.m-swing{transform-origin:50% 0;animation:swing 3s steps(8) infinite alternate ease-in-out}@keyframes swing{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
+.drip{animation:drip 1.2s steps(6) infinite}@keyframes drip{0%{opacity:1;transform:translateY(0)}80%{opacity:1}100%{opacity:0;transform:translateY(34px)}}
+.m-bob,#knob{animation:hand 2.4s steps(1) infinite}@keyframes hand{0%{transform:translateY(0)}20%{transform:translateY(-1%)}40%{transform:translateY(-2.4%)}60%{transform:translateY(-3%)}80%{transform:translateY(-1.400%)}}
+#knob.on{animation:bob 1s steps(4) infinite}.arr{animation:arr .9s steps(1) infinite}@keyframes arr{50%{transform:translateY(-7px)}}
+.m-type{animation:type 1.1s steps(1) infinite}@keyframes type{0%,70%{transform:none}10%,30%,50%{transform:translateY(3px) rotate(.4deg)}20%,40%{transform:translateY(-2px) rotate(-.5deg)}}
+.m-cup{transform-origin:50% 100%;animation:wa 2s steps(1) -.3s infinite}.st1,.st2{animation:st .9s steps(1) infinite}.st2{animation-delay:-.45s}@keyframes st{0%{opacity:1}50%{opacity:0}}
+.m-buzz{animation:buzz 3.2s steps(1) infinite}@keyframes buzz{0%,30%,100%{transform:none}3%,11%,19%,27%{transform:translate(-5px,2px) rotate(-3deg)}7%,15%,23%{transform:translate(5px,-2px) rotate(3deg)}}
+.m-pump{transform-origin:50% 100%;animation:wa 2.6s steps(1) -1s infinite}.run path{stroke:none}.run{animation:run .8s steps(1) infinite}@keyframes run{0%{opacity:1}50%{opacity:.35}}
+.m-win{animation:win 5s steps(1) infinite}@keyframes win{0%,100%{transform:none}30%{transform:translate(4px,-4px)}62%{transform:scale(.97)}66%{transform:none}}
+.cur{animation:cur 5s steps(14) infinite}@keyframes cur{0%,100%{transform:none}30%{transform:translate(-30px,-18px)}52%,60%{transform:translate(0,-68px)}62%{transform:translate(0,-68px) scale(.8)}66%{transform:translate(0,-68px)}}
+.m-cloth{animation:cloth 1.05s steps(6,jump-none) infinite alternate}@keyframes cloth{from{transform:translateX(-22px)}to{transform:translateX(22px) scaleY(1.06)}}
+.pulse path{stroke-dasharray:14 120;animation:pulse 1.8s linear infinite}@keyframes pulse{from{stroke-dashoffset:14}to{stroke-dashoffset:-106}}
+.spark path{transform-box:fill-box;transform-origin:center;animation:spark 1.9s steps(1) infinite;animation-delay:calc(var(--i)*-.43s)}@keyframes spark{0%{transform:scale(1)}15%{transform:scale(.55) rotate(20deg)}30%,100%{transform:scale(0)}88%{transform:scale(.5)}}
+.fl-in{animation:fin .9s steps(6) infinite}@keyframes fin{to{stroke-dashoffset:36}}.fl-out{animation:fout .9s steps(6) infinite}@keyframes fout{to{stroke-dashoffset:-36}}
+.rot{transform-origin:50px 50px;animation:rot .9s steps(8) infinite}@keyframes rot{to{transform:rotate(1turn)}}.hb{transform-box:fill-box;transform-origin:center;animation:hb 1s steps(1) infinite}@keyframes hb{0%{transform:scale(1.25)}35%{transform:scale(.9)}}
+.glow{animation:glow 5.5s steps(1) infinite}@keyframes glow{0%,46%,52%,58%,100%{opacity:1}44%,50%{opacity:.35}56%{opacity:.6}}
+.still .scene *{animation:none!important}.still .scene .rings,.still .scene .st2,.still .scene .spark path:nth-child(even){opacity:0}
+.ecg{stroke-dasharray:60 520;animation:ecg 2.6s linear infinite}@keyframes ecg{from{stroke-dashoffset:580}to{stroke-dashoffset:0}}
+#toast{border-radius:0;border:2px solid #0a0607;background:#ff8be0;color:#120a0a}#toast button{color:#120a0a}
+.oncall{fill:#c9da12}
+/* the hand-over: the new look opens like a sunrise */
+::view-transition-old(root){animation:none}::view-transition-new(root){mix-blend-mode:normal;animation:sunup 1.5s steps(14) both}@keyframes sunup{from{clip-path:circle(0 at 50% 0)}to{clip-path:circle(150% at 50% 0)}}
+[data-look=day]{--bg:#ff9ad0;--ink:#3a0630;--soft:#74104f;--card:#fff6fb;--line:#c2408f;--red:#00666b;--sun:#dcf32e;--go:#c4087a;--goink:#fff;--band:#ffd0e8;--sh:#8a005a55;--lilac:#ffc4e3;--pop:#e6fa5a;--popbar:#f0319c;--neonsh:#fff}
+[data-look=day] body{background:url(img/sprinkle.webp) 0 0/450px,var(--bg)}
+[data-look=day] header{border-bottom:0}[data-look=day] header::after{content:"";position:absolute;left:0;right:0;top:100%;height:9px;background:url(img/mag.webp) 0 0/60px}
+[data-look=day] h1::after{border:0;height:11px;background:url(img/mag.webp) 0 0/60px}
+[data-look=day] h1{font-weight:500}[data-look=day] .stats b{color:#a00060}
+[data-look=day] .win{--ink:#2c0624;--soft:#7a1f58;--bg:#ffe3f1;--card:#fff;--line:#e79ac6;--band:#ffd3e9;background:#fff3f9}
+[data-look=day] .win::before{background:linear-gradient(#0a0607,#0a0607) right 14px center/14px 14px no-repeat,linear-gradient(#0a0607,#0a0607) right 38px center/14px 3px no-repeat,linear-gradient(90deg,#f2ff9ae6 0 190px,transparent 270px),url(img/sun.webp) 0 0/60px}
+[data-look=day] .win.l::before{background:linear-gradient(#0a0607,#0a0607) right 14px center/14px 14px no-repeat,linear-gradient(#0a0607,#0a0607) right 38px center/14px 3px no-repeat,linear-gradient(90deg,#ff9ed3f0 0 190px,transparent 270px),url(img/mag.webp) 0 0/60px}
+[data-look=day] .win.t::before,[data-look=day] dialog::before{background:linear-gradient(#0a0607,#0a0607) right 14px center/14px 14px no-repeat,linear-gradient(#0a0607,#0a0607) right 38px center/14px 3px no-repeat,linear-gradient(90deg,#a8f5f0f0 0 190px,transparent 270px),url(img/aqua.webp) 0 0/60px}
+[data-look=day] .focus{background:#2fd3cc;--bg:#2fd3cc;--card:#effffd;--soft:#04413f;--sun:#dcf32e;--go:#c4087a;--goink:#fff;--band:#a5f1ec}
+[data-look=day] .focus .track i{background:#c4087a}
+[data-look=day] .preset button{background:#fff6fb}[data-look=day] .preset button:nth-child(3n+2){background:#dcf32e}[data-look=day] .preset button:nth-child(4n+3){background:#45ded7}
+[data-look=day] .jars button.now{background:#dcf32e}[data-look=day] .note,[data-look=day] .shelf li{color:var(--ink)}[data-look=day] .oncall{fill:#b00068}
+[data-look=day] .neon{fill:#e00a86}[data-look=day] dialog::backdrop{background:#c4087a99}[data-look=day] #toast{background:#dcf32e}
+.mark{display:none}
+.calgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr);gap:24px;align-items:start}
+.wdh,.cells{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.wdh{text-align:center;font-size:14px;margin-bottom:6px}
+.cells button{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:4px;min-height:92px;padding:6px;text-align:left;background:var(--card);border:2px solid var(--line);overflow:hidden}
+.cells button:hover{border-color:var(--ink)}.cells button:active{transform:scale(.95)}.cells .out{opacity:.5}
+.cells button[aria-pressed=true]{background:var(--pop);border-color:#0a0607;box-shadow:3px 3px 0 #0a0607;opacity:1}
+.cells button:focus-visible{outline-offset:1px;z-index:1}
+.num{display:flex;justify-content:space-between;align-items:center;min-height:26px}.num b{font-size:15px;line-height:1}.num small{font-size:11px;font-weight:700;color:var(--soft)}[aria-pressed=true] .num small{color:inherit}
+.tod .num b{background:var(--ink);color:#fff;border-radius:50%;width:26px;height:26px;display:grid;place-items:center;margin:-2px}
+.dots{display:flex;flex-wrap:wrap;gap:3px}.dots i{width:11px;height:11px;border-radius:50%;border:2.500px solid var(--c)}.dots .f{background:var(--c)}
+.ev{font-size:12px;line-height:1.3;font-weight:600;background:#dcee4a;color:#170c0c;padding:1px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ev.dn{text-decoration:line-through;opacity:.7}.ev.more{background:none;padding:0}
+.stamp{position:absolute;right:-7px;bottom:-7px;width:46px;height:46px;opacity:.3;transform:rotate(-14deg);pointer-events:none}[aria-pressed=true] .stamp{opacity:.55}
+#fcal{margin-top:16px;padding-top:14px;border-top:2px solid var(--line)}#fcal label{display:block;font-weight:600;font-size:15px}#fcal input{margin-top:4px;font-weight:500}
+.brush{margin:0 0 12px;gap:8px}.brush .chip{display:inline-flex;align-items:center;gap:6px;border:2px solid #0a0607}.brush .chip[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px;box-shadow:none}
+.sh.day,.brush .sh.day{background:#ffd93b;color:#241300}.sh.night,.brush .sh.night{background:#2c2a75;color:#fff}.sh.off,.brush .sh.off{background:#a9f2ea;color:#04332f}
+.cells .sh{display:flex;align-items:center;gap:4px;margin:auto -6px -6px;padding:2px 6px;font-size:12px;font-weight:700;line-height:1.3;position:relative}.cells .sh svg{width:15px;height:15px;flex:none}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;font-weight:700;margin:-4px 0 14px}.hint .link{min-height:32px}.hint{margin:-2px 0 8px;font-weight:600;font-size:15px}
+.marking button{border-style:dashed;border-color:var(--ink)}.marking button[aria-pressed=true]{background:var(--card);box-shadow:none;border-color:var(--ink)}
+.sline{display:inline-flex;align-items:center;gap:6px}
+@media(max-width:900px){.calgrid{grid-template-columns:minmax(0,1fr);gap:0}}
+@media(max-width:640px){.today{grid-template-columns:minmax(0,1fr)}.today>.mach{position:static}.machine{max-width:min(440px,56vh)}.act{grid-template-columns:minmax(0,1fr)}.three{grid-template-columns:minmax(0,1fr)}.jars{grid-template-columns:repeat(4,minmax(0,1fr))}.shelf{grid-template-columns:repeat(3,minmax(0,1fr))}.preset{grid-template-columns:repeat(2,minmax(0,1fr))}.goal .act{grid-template-columns:minmax(0,1fr) 44px}.goal .wd{grid-column:1/-1;grid-row:2}.wd button{flex:1}header{flex-wrap:wrap;gap:0;padding:0 6px}.mark{display:block;flex:1;padding-left:10px;font-weight:600;font-size:17px}nav{order:3;flex:0 0 100%}nav a{font-size:14px;padding:9px 3px 8px}#snd,#look{height:42px}.cells,.wdh{gap:3px}.cells button{min-height:62px;padding:4px;gap:2px}.cells .sh{margin:auto -4px -4px;padding:1px 0;justify-content:center}.cells .sh span{display:none}.brush b{width:100%}.ev,.num small{display:none}.dots{gap:2px}.dots i{width:9px;height:9px;border-width:2px}.num{min-height:22px}.tod .num b{width:22px;height:22px;font-size:13px;margin:0}.stamp{width:34px;height:34px}.shelf li{font-size:14px}}
+@media(prefers-reduced-motion:reduce){::view-transition-new(root){animation:none}.rings,.st2,.scene .shut{opacity:0}#mot{display:none}*,::before{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><b class="mark">Glitter Rounds</b><nav aria-label="Planner"><a href="#today">Today</a><a href="#week">Week</a><a href="#calendar">Calendar</a><a href="#season">Season</a><a href="#shelf">Charms</a><a href="#plan">Plan</a></nav>
+<button id="look"></button><button id="snd" aria-label="Sound" aria-pressed="true"></button></header>
+<main id="app"><h1>Opening your chart</h1><p id="load" class="soft" style="margin-top:10px">Fetching your planner.</p></main>
+<dialog id="dlg" aria-label="Capsule"></dialog>
+<div id="toast" role="status" hidden></div><canvas id="fx" aria-hidden="true"></canvas>
+<script>
+/* Storage: every planner document is one localStorage entry in this browser. Nothing is sent anywhere. */
+const store=(()=>{const P='glitter-rounds/',subs=[];
+ try{localStorage.setItem(P+'test','1');localStorage.removeItem(P+'test')}catch{return null}
+ const keys=()=>Object.keys(localStorage).filter(k=>k.startsWith(P));
+ const all=()=>{const o={};for(const k of keys())try{o[k.slice(P.length)]=JSON.parse(localStorage.getItem(k))}catch{}return o};
+ const tell=()=>{const o=all(),snap={metadata:{fromCache:false,hasPendingWrites:false},docs:Object.keys(o).map(id=>({id,data:()=>o[id]}))};subs.forEach(f=>f(snap))};
+ addEventListener('storage',e=>{if(e.key===null||e.key.startsWith(P))tell()});
+ return{all,replace(o){keys().forEach(k=>localStorage.removeItem(k));for(const k in o)localStorage.setItem(P+k,JSON.stringify(o[k]))},
+  doc:p=>({set:async b=>{localStorage.setItem(P+p.split('/').pop(),JSON.stringify(b));navigator.storage?.persist?.().catch(()=>{})}}),
+  collection:()=>({onSnapshot(f){subs.push(f);setTimeout(tell)}})}})();
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],app=$('#app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+/* daylight look from 7 AM to 7 PM on this device's clock, night look otherwise */
+const day7=()=>{const h=new Date().getHours();return h>=7&&h<19};
+/* a look picked by hand holds until the next 7 o'clock, then the clock decides again */
+const next7=()=>{const d=new Date(),h=d.getHours();d.setHours(h<7?7:h<19?19:31,0,0,0);return+d};
+let picked=null;try{picked=JSON.parse(localStorage.gb_look||'null')}catch{}
+const wantLook=()=>{if(picked&&!(picked.until>Date.now()&&picked.until<=next7()))picked=null;return picked?picked.look:day7()?'day':'night'};
+let look=wantLook();document.documentElement.dataset.look=look;
+const pic=n=>'img/'+(look==='day'?({teal:'aqua',lime:'sun'}[n]||'day-'+n):n)+'.webp',art=n=>`data-art="${n}" href="${pic(n)}"`;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const uid=()=>Math.random().toString(36).slice(2,9);
+/* ---------- dates (always local) ---------- */
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const D=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const plus=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return iso(d)};
+const gap=(a,b)=>Math.round((D(b)-D(a))/864e5);
+const fmt=(s,o)=>D(s).toLocaleDateString('en-US',o);
+const WD=['Su','Mo','Tu','We','Th','Fr','Sa'],ORD=[1,2,3,4,5,6,0];
+let now=iso(new Date());
+const nextMon=()=>{let d=now;while(D(d).getDay()!==1)d=plus(d,1);return d};
+/* ---------- state ---------- */
+const COL=['#7d3bd6','#0b7f86','#d92c8a'],EXTRA='#aebf00',GOLD='#d99a3c',WIN=.8;
+const S={plan:null,bag:{caps:[],spent:0},days:{},rev:{}};
+let ready=false,db=null,base='',view='today',weekAt=null,calD=null,calM=null,brush=null,cDraft='',cTime='',remote=false,draft='',snd=true,mins=25,on='';
+let sprint=null;
+try{snd=localStorage.gb_snd!=='0';sprint=JSON.parse(localStorage.gb_sprint||'null');mins=+localStorage.gb_mins||25}catch{}
+const keep=(k,v)=>{try{localStorage[k]=v}catch{}};
+const PRE={
+ 'Move more':['Move more',[['Workout',[1,3,5]],['20 minute walk',[2,4,6]]]],
+ 'Study smarter':['Stay ahead in my classes',[['Study block, phone away',[1,2,3,4]],['Review notes',[0,5]]]],
+ 'Read more':['Read more books',[['Read 10 pages',[0,1,2,3,4,5,6]]]],
+ 'Save money':['Build my savings',[['Log what I spent',[1,3,5]],['Move money to savings',[5]]]],
+ 'Finish a project':['Finish my project',[['One focused work session',[1,2,4]],['Plan the next step',[0]]]],
+ 'Learn a skill':['Learn something new',[['Practice for 20 minutes',[1,3,5,6]]]],
+ 'Sleep better':['Sleep better',[['Screens off by 10:30',[0,1,2,3,4]]]],
+ 'Start blank':['',[['',[1,3,5]]]]};
+const day=d=>S.days[d]||{done:{},extra:[],sprints:0};
+const goals=()=>(S.plan?.goals||[]).filter(g=>!g.gone);
+const color=id=>{const g=S.plan?.goals.find(g=>g.id===id);return COL[g?.c??0]};
+const acts=(all)=>(S.plan?.actions||[]).filter(a=>all||!a.gone);
+const planned=(a,d)=>{let r=[];for(const s of a.sched)if(s.from<=d)r=s.days;return r.includes(D(d).getDay())};
+const wk=d=>Math.floor(gap(S.plan.start,d)/7);
+const wkDays=n=>Array.from({length:7},(_,i)=>plus(S.plan.start,n*7+i));
+function score(n,gid){let p=0,k=0;const ds=wkDays(n);for(const a of acts(true)){if(gid&&a.goal!==gid)continue;const q=ds.filter(d=>planned(a,d)).length;p+=q;k+=Math.min(q,ds.filter(d=>day(d).done[a.id]).length)}return{p,k,r:p?k/p:0}}
+const hm=t=>{const[h,m]=t.split(':').map(Number);return`${h%12||12}${m?':'+String(m).padStart(2,'0'):''} ${h<12?'AM':'PM'}`};
+const extras=d=>[...day(d).extra].sort((a,b)=>(a.at||'99').localeCompare(b.at||'99'));
+const xrow=(e,d)=>`<li class="${e.done?'done':''}"><button class="ball" style="--c:${EXTRA}" data-do="extra" data-e="${esc(e.id)}" data-d="${d}" ${d>now?'disabled':''} aria-pressed="${!!e.done}" aria-label="${esc(e.t)}"></button><span>${esc(e.t)}${e.at?` <small>${hm(e.at)}</small>`:''}</span><button class="x" data-do="unextra" data-e="${esc(e.id)}" data-d="${d}" aria-label="Remove ${esc(e.t)}">×</button></li>`;
+const addExtra=(d,t,at)=>{const x=JSON.parse(JSON.stringify(day(d)));x.extra.push({id:uid(),t,done:false,...(at?{at}:{})});saveDay(d,x)};
+const count=d=>{const x=day(d);return Object.keys(x.done).length+x.extra.filter(e=>e.done).length+(x.sprints||0)};
+const total=()=>Object.keys(S.days).reduce((t,d)=>t+count(d),0);
+const price=()=>S.bag.caps.length?S.bag.caps.length<4?5:8:3;
+const coins=()=>total()-S.bag.spent;
+function streak(){let n=0,miss=0,d=now;if(!count(d))d=plus(d,-1);for(let i=0;i<400;i++,d=plus(d,-1)){if(count(d)){n++;miss=0}else if(acts(true).some(a=>planned(a,d))||!n){if(++miss>1)break}}return n}
+/* ---------- saving: one write at a time per document ---------- */
+const busy={},next={};
+function save(id,body){body=JSON.parse(JSON.stringify(body));if(!db){return}if(busy[id]){next[id]=body;return}busy[id]=1;
+ const ref=db.doc(base+'/'+id),go=()=>ref.set(body);
+ go().catch(e=>e?.code==='unavailable'?new Promise(r=>setTimeout(r,900+Math.random()*900)).then(go):Promise.reject(e))
+ .catch(()=>toast("That change didn't save. This browser's storage may be full or blocked."))
+ .finally(()=>{busy[id]=0;if(next[id]){const b=next[id];delete next[id];save(id,b)}})}
+const savePlan=()=>save('plan',S.plan),saveBag=()=>save('bag',S.bag);
+const saveDay=(d,x)=>{S.days[d]=x;save('day-'+d,x)};
+const lazy={};const later=(k,f)=>{clearTimeout(lazy[k]?.t);lazy[k]={f,t:setTimeout(()=>{delete lazy[k];f()},500)}};
+const flush=()=>{for(const k in lazy){clearTimeout(lazy[k].t);lazy[k].f();delete lazy[k]}};
+addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>document.hidden&&flush());
+function take(id,b){if(busy[id]||next[id]||lazy[id])return;b=JSON.parse(JSON.stringify(b));
+ if(id==='plan')S.plan=b;else if(id==='bag')S.bag=b;else if(id.startsWith('day-'))S.days[id.slice(4)]={done:{},extra:[],sprints:0,...b};else if(id.startsWith('rev-'))S.rev[id.slice(4)]=b}
+async function connect(){
+ const slow=setTimeout(()=>{const l=$('#load');if(l)l.textContent="Still trying to reach your saved planner. Check your connection; it will open by itself when it gets through."},10000);
+ let me=null;db=store;me=store&&'me';
+ if(!db||!me){clearTimeout(slow);db=null;ready=true;remote=true;render();return}
+ base='data/users/'+me;
+ db.collection(base).onSnapshot(s=>{
+  if(s.metadata.fromCache&&!ready)return;clearTimeout(slow);
+  s.docs.forEach(d=>take(d.id,d.data()));
+  if(!ready){ready=true;render()}
+  else if(!s.metadata.hasPendingWrites&&!app.contains(document.activeElement?.closest('input,textarea,select')))render(true);
+ },()=>{clearTimeout(slow);if(!ready)$('#load').textContent="Your saved planner can't be reached right now. Reload to try again.";else toast('Lost touch with your saved planner. Reload before changing more.')})}
+/* ---------- sound ---------- */
+let ac;const note=(f,t=0,l=.16,type='sine',v=.18)=>{if(!snd)return;try{ac??=new AudioContext();ac.state==='suspended'&&ac.resume().catch(()=>{});const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type=type;o.frequency.setValueAtTime(f*.7,s);o.frequency.exponentialRampToValueAtTime(f,s+.05);g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v,s+.01);g.gain.exponentialRampToValueAtTime(.001,s+l);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+l)}catch{}};
+const SC=[392,440,523,587,659,784,880,1047,1175,1319];
+const popS=n=>{note(SC[Math.min(n,9)],0,.22);note(SC[Math.min(n,9)]*2,.05,.12,'triangle',.06)};
+const fan=()=>[523,659,784,1047,784,1047,1319].forEach((f,i)=>note(f,i*.1,.3,'triangle',.16));
+const icon=()=>{$('#snd').setAttribute('aria-pressed',snd);$('#snd').innerHTML=`<svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v6h4l6 5V5l-6 5z" fill="#fff"/>${snd?'<path d="M18 9.5q3 3.500 0 7M21 6.500q5.500 6.500 0 13"/>':'<path d="M18 10l6 6M24 10l-6 6"/>'}</svg>`};
+const lookIcon=()=>{const b=$('#look'),d=look==='day',t=d?'Switch to night look':'Switch to day look';b.setAttribute('aria-label',t);b.title=t;b.innerHTML=`<svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d?'<path d="M21 15.500A9 9 0 1 1 10.500 5a7.200 7.200 0 0 0 10.500 10.500z" fill="#fff"/>':'<circle cx="13" cy="13" r="4.600" fill="#fff"/><path d="M13 2.500v2.200M13 21.300v2.200M2.500 13h2.200M21.300 13h2.200M5.600 5.600l1.500 1.500M18.900 18.900l1.500 1.500M5.600 20.400l1.500-1.500M18.900 7.100l1.500-1.500"/>'}</svg>`};lookIcon();
+$('#snd').onclick=()=>{snd=!snd;keep('gb_snd',snd?1:0);icon();if(snd)popS(4)};icon();
+/* ---------- confetti ---------- */
+const fx=$('#fx'),fc=fx.getContext('2d');let bits=[],fr=0;
+function burst(x,y,n=26,cs=[...COL,EXTRA,GOLD,'#b30f33'],pow=1){if(calm)return;fx.width=innerWidth;fx.height=innerHeight;for(let i=0;i<n;i++){const a=Math.random()*6.283,v=(3+Math.random()*8)*pow;bits.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-5*pow,c:cs[i%cs.length],s:5+Math.random()*7,r:a,l:1})}if(!fr)fr=requestAnimationFrame(rain)}
+function rain(){fc.clearRect(0,0,fx.width,fx.height);bits=bits.filter(b=>b.l>0&&b.y<fx.height+20);for(const b of bits){b.vy+=.32;b.vx*=.985;b.x+=b.vx;b.y+=b.vy;b.r+=.15;b.l-=.011;fc.globalAlpha=Math.min(1,b.l*2);fc.fillStyle=b.c;fc.save();fc.translate(b.x,b.y);fc.rotate(b.r);b.s>8?heart(fc,b.s*.7):fc.fillRect(-b.s/2,-b.s/4,b.s,b.s/2);fc.restore()}fr=bits.length?requestAnimationFrame(rain):0;if(!fr)fc.clearRect(0,0,fx.width,fx.height)}
+const heart=(g,z)=>{g.beginPath();g.moveTo(0,z*.9);g.bezierCurveTo(-z*1.5,-z*.1,-z*.75,-z*1.15,0,-z*.4);g.bezierCurveTo(z*.75,-z*1.15,z*1.5,-z*.1,0,z*.9);g.fill()};
+const party=()=>{fan();for(let i=0;i<5;i++)setTimeout(()=>burst(innerWidth*(.12+.19*i),innerHeight*.35,40,undefined,1.3),i*130)};
+/* ---------- globe physics: a bottle, 200 by 248 units around 0,0 ---------- */
+const BW=100,BH=124;let balls=[],key='',still=0,loop=0,rad=20;
+function wanted(n){const out=[];for(const d of wkDays(n)){const x=day(d);for(const id in x.done)out.push(color(acts(true).find(a=>a.id===id)?.goal));x.extra.forEach(e=>e.done&&out.push(EXTRA));for(let i=0;i<(x.sprints||0);i++)out.push(GOLD)}return out}
+function step(){for(let s=0;s<4;s++){for(const b of balls){const vx=(b.x-b.px)*.996,vy=(b.y-b.py)*.996;b.px=b.x;b.py=b.y;b.x+=vx;b.y+=vy+.035}
+ for(let k=0;k<3;k++){for(let i=0;i<balls.length;i++)for(let j=i+1;j<balls.length;j++){const a=balls[i],b=balls[j],dx=b.x-a.x,dy=b.y-a.y,q=dx*dx+dy*dy,m=2*rad;if(q<m*m){const l=Math.sqrt(q)||.01,o=(m-l)/2*.9/l;a.x-=dx*o;a.y-=dy*o;b.x+=dx*o;b.y+=dy*o}}
+ for(const b of balls){const m=BW-rad,n=BH-rad;b.x=Math.max(-m,Math.min(m,b.x));b.y=Math.min(n,Math.max(-n,b.y))}}}
+ return Math.max(0,...balls.map(b=>Math.hypot(b.x-b.px,b.y-b.py)))}
+function paint(){const c=$('#globe');if(!c)return;const w=c.clientWidth*devicePixelRatio|0;if(!w)return;const h=Math.round(w*1.24);if(c.width!==w){c.width=w;c.height=h}const g=c.getContext('2d'),k=w/200;g.setTransform(k,0,0,k,w/2,h/2);g.clearRect(-100,-124,200,248);
+ for(const b of balls){g.beginPath();g.arc(b.x,b.y,rad,0,7);g.fillStyle=b.c;g.fill();g.save();g.clip();g.beginPath();g.arc(b.x-rad*.25,b.y-rad*.3,rad*1.15,0,7);g.rect(b.x+rad*2,b.y-rad*2,-rad*4,rad*4);g.fillStyle='#0002';g.fill('evenodd');g.restore();g.save();g.translate(b.x,b.y);g.rotate(b.x/rad);g.fillStyle='#ffffffb8';heart(g,rad*.46);g.restore();g.beginPath();g.arc(b.x,b.y,rad*.84,3.5,4.5);g.lineWidth=rad*.1;g.lineCap='round';g.strokeStyle='#fffb';g.stroke()}}
+function run(){const v=step();paint();still=v<.05?still+1:0;loop=still<30&&$('#globe')?requestAnimationFrame(run):0}
+const wake=()=>{still=0;if(calm){for(let i=0;i<260;i++)step();paint()}else if(!loop)loop=requestAnimationFrame(run)};
+let hold=false,lastRect=null;
+function sync(){if(hold)return paint();if(!S.plan||!$('#globe'))return;const n=wk(now),want=wanted(n),cap=Math.max(score(n).p+4,want.length,12);rad=Math.min(27,Math.max(8,Math.sqrt(BW*BH*4*.62/cap/Math.PI)));
+ const fresh=key!==S.plan.start+n;if(fresh){balls=[];key=S.plan.start+n}
+ const need={};want.forEach(c=>need[c]=(need[c]||0)+1);
+ for(let i=balls.length-1;i>=0;i--){const c=balls[i].c;if(balls.filter(b=>b.c===c).length>(need[c]||0))balls.splice(i,1)}
+ for(const c in need){let m=need[c]-balls.filter(b=>b.c===c).length;while(m-->0){const x=(Math.random()-.5)*(fresh?140:40),y=fresh?(Math.random()-.5)*180:-BH+rad;balls.push({x,y,px:x,py:y,c})}}
+ if(fresh&&balls.length){for(let i=0;i<300;i++)step()}paint();wake()}
+function shake(){for(const b of balls){b.px=b.x-(Math.random()-.5)*7;b.py=b.y+Math.random()*7}note(180,0,.08,'square',.05);note(230,.07,.08,'square',.05);wake()}
+function fly(el,c,then){const g=$('#globe');if(calm||!el||!g)return then();const a=el.getBoundingClientRect(),b=g.getBoundingClientRect();if(b.bottom<0||b.top>innerHeight)return then();const e=document.createElement('i');e.className='fly';e.style.background=`radial-gradient(circle at 32% 28%,#fff 0 10%,transparent 12%),${c}`;document.body.append(e);const x=a.x+a.width/2-17,y=a.y+a.height/2-17,X=b.x+b.width/2-17,Y=b.y+4;
+ e.animate([{transform:`translate(${x}px,${y}px)`},{transform:`translate(${(x+X)/2}px,${Math.min(y,Y)-70}px) scale(1.3)`,easing:'ease-in'},{transform:`translate(${X}px,${Y}px) scale(.8)`}],{duration:520,easing:'ease-out'}).finished.catch(()=>{}).finally(()=>{e.remove();then()})}
+/* ---------- charms ---------- */
+const F=(d,c,x='')=>`<path d="${d}" fill="${c}" ${x}/>`,L=(d,c,w=4)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`,O=(x,y,q,c,e='')=>`<circle cx="${x}" cy="${y}" r="${q}" fill="${c}" ${e}/>`,
+r_='#b30f33',d_='#7d0a26',k_='#3b0714',g_='#d39a2d',w_='#fffaf5',b_='#7fb3c2',n_='#274b7a',p_='#ee9aa8',H=(x,y,z,c)=>F(`M${x} ${y+z*.9}C${x-z*1.5} ${y-z*.1} ${x-z*.75} ${y-z*1.15} ${x} ${y-z*.4}C${x+z*.75} ${y-z*1.15} ${x+z*1.5} ${y-z*.1} ${x} ${y+z*.9}z`,c);
+const CN=[`Red lipstick|Nurse cap|Stethoscope|Cherry heels|Love letter|String of pearls|Cat-eye shades|Perfume|Thermometer|Red rose|Night cape|Silk bow|Morning coffee|Fob watch|Hand mirror|Champagne|Doctor bag|Compact|Sweet capsule|Heart plaster|Red nails|Heartbeat|Little candle|Tiara|ECMO circuit|VAD circuit|Impella circuit|IV pump|Pager|Badge reel|Trauma shears|Scrubs|Compression socks`.split('|'),`Golden lipstick|Golden nurse cap|Golden stethoscope|Golden heels|Golden love letter|Golden pearls|Golden shades|Golden perfume|Golden thermometer|Golden rose|Golden cape|Golden bow|Golden coffee|Golden fob watch|Golden mirror|Golden champagne|Golden doctor bag|Golden compact|Golden capsule|Golden plaster|Golden nails|Heart of gold|Golden candle|Golden tiara|Golden ECMO|Golden VAD|Golden Impella|Golden IV pump|Golden pager|Golden badge reel|Golden shears|Golden scrubs|Golden socks`.split('|')],NC=33;
+/* saved charm numbers: 0-23 first set, 24-47 its golden set, 48-56 later charms, 57-65 their golden set */
+const PLAIN=Array.from({length:NC},(_,n)=>n<24?n:n+24),GILT=Array.from({length:NC},(_,n)=>n<24?n+24:n+33);
+const cof=c=>c<24?[c,0]:c<48?[c-24,1]:c<57?[c-24,0]:[c-33,1];
+function critter(c,locked){const[n,g]=cof(c);return locked?`<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="48" fill="none" style="stroke:var(--line)" stroke-width="3" stroke-dasharray="7 7"/>${H(60,60,14,'var(--line)').replace('fill="var(--line)"','style="fill:var(--line)"')}</svg>`:`<svg viewBox="0 0 120 120" aria-hidden="true"><svg width="120" height="120" viewBox="${n%6*120} ${(n/6|0)*120} 120 120"><image href="img/${g?'golden':'charms'}.webp" width="720" height="720"/></svg></svg>`}
+const cname=c=>{const[n,g]=cof(c);return CN[g][n]};
+/* ---------- views ---------- */
+const SKIN=['#e0aa84','#c98d63','#9f6644'],HAIR=['#1b1012','#4a2c20','#a8703e'];
+const im=(n,x,y,z,k='')=>`<image href="img/${n}.webp" x="${x}" y="${y}" width="${z}" height="${z}" ${k}/>`;
+const it=(i,h,k='',m='')=>`<g class="it" style="--i:${i}" ${k}><g class="mv ${m}">${h}</g></g>`;
+let opened=false;
+const clock=()=>new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+const machine=()=>{const n=S.plan?wk(now):0,c=S.plan?wanted(n).length:24,s=S.plan?score(n):{k:0,p:0},k=S.plan?.look||{},who=(SKIN[k.s2]?k.s2:1)+''+(HAIR[k.h2]?k.h2:0),first=!opened;opened=true;
+const big=!S.plan?.go?'12':n<0?gap(now,S.plan.start):n>11?'12/12':s.k+'/'+s.p,sm=!S.plan?.go?'weeks to go':n<0?gap(now,S.plan.start)===1?'day to week 1':'days to week 1':n>11?'weeks done':'doses this week';
+return`<div class="machine scene ${first?'open':''}"><svg class="art" viewBox="0 0 1000 1250" role="img" aria-label="Collage of a nurse surrounded by coffee, a vitals monitor, telephone, IV pump, ECMO machine, pager, smartwatch, capsule machine and a bottle of doses"><defs>
+${['teal','lime'].map(t=>`<pattern id="${t}" width="70" height="70" patternUnits="userSpaceOnUse"><image ${art(t)} width="70" height="70"/></pattern>`).join('')}
+<pattern id="ht" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="2" cy="2" r="1.150" fill="#1a0508" opacity=".6"/></pattern><radialGradient id="fs" cx=".4" cy=".42" r=".68"><stop offset=".35" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#200508" stop-opacity=".55"/></radialGradient>
+<linearGradient id="gb"><stop stop-color="#fff" stop-opacity=".55"/><stop offset=".14" stop-color="#fff" stop-opacity=".08"/><stop offset=".8" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#04363a" stop-opacity=".5"/></linearGradient><radialGradient id="sc"><stop stop-color="#3f7f88"/><stop offset="1" stop-color="#0a2c35"/></radialGradient><clipPath id="scr"><rect x="3" y="3" width="344" height="264" rx="26"/></clipPath></defs>
+<g transform="translate(500 400)">${it(0,H(9,9,330,'var(--sh)').replace('fill="var(--sh)"','style="fill:var(--sh)"')+H(0,0,330,'url(#lime)'),'','m-heart')}</g>
+<g fill="none" stroke="#fff" stroke-width="3.500"><path id="w1" d="M250 165v34q0 16 16 16h60"/><path id="w2" d="M870 232v172"/><path d="M960 512v24"/></g><g fill="#fff"><circle cx="326" cy="215" r="6"/><circle cx="870" cy="232" r="6"/></g><g class="pulse" fill="none" stroke="#e6ff3a" stroke-width="7" stroke-linecap="round"><path d="M250 165v34q0 16 16 16h60" pathLength="100"/><path d="M870 232v172" pathLength="100"/></g>
+${[[114,-1],[546,1]].map(([x,d])=>it(1,`<svg x="${x}" y="174" width="346" height="484" viewBox="0 0 760 1064"><image ${art(`nurse-${who}`)} width="760" height="1064"/></svg>`,`data-nurse`,`m-back" style="--x:${d*9}px`)).join('')}
+<g><path d="M83 172v846" stroke="#2a0004" stroke-opacity=".45" stroke-width="13" transform="translate(7 7)"/><path d="M83 172v846" stroke="#8f8f94" stroke-width="13"/><path d="M80 172v846" stroke="#f1f1f3" stroke-width="4"/><path d="M83 178h100v-10" stroke="#8f8f94" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+${it(1,im('clock',0,-38,285)+`<g transform="matrix(1.6259 -0.0507 0.0000 1.5928 41.0288 65.1331)"><text id="clk" x="50" y="33" text-anchor="middle" font-family="Tilt Neon,monospace" font-size="27" fill="#ff5a4d" textLength="86" lengthAdjust="spacingAndGlyphs">${clock()}</text><text x="50" y="44" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="700" font-size="7" fill="#c9da12"><tspan class="nt">STILL UP?</tspan><tspan class="dy">GOOD DAY!</tspan></text></g>`,'','m-a')}
+${it(2,`<g transform="translate(632 62) scale(-1 1)">${im('hand',0,0,330)}</g>`,'','m-bob')}${it(3,im('phone',752,-8,246)+`<text font-family="Montserrat,sans-serif" font-weight="700" font-size="26" class="oncall"><tspan x="608" y="42">NURSE</tspan><tspan x="608" dy="25">ON CALL</tspan></text><g class="rings" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M964 34q16 20 8 44"/><path d="M980 22q22 30 11 66"/></g>`,'data-nurse','m-ring')}
+${it(4,im('iv',74,168,225)+`<path class="drip" d="M168 330q-6 9 0 13 6-4 0-13z" fill="#e6ff3a"/>`,'','m-swing')}
+${it(5,im('crt',-22,393,440)+`<g transform="matrix(0.6599 -0.0372 0.0000 0.6910 83.7289 463.8636)"><g clip-path="url(#scr)"><path d="M0 0h350v270H0z" fill="url(#sc)"/><g stroke="#bfe6e6" stroke-opacity=".28" stroke-width="1.500">${[60,115,170,225].map(y=>`<path d="M0 ${y}h350"/>`).join('')}</g><g font-family="Montserrat,sans-serif" font-weight="700" fill="#e6ff3a"><text x="24" y="62" font-size="26">STREAK</text><text x="24" y="136" font-size="78">${S.plan?.go?streak():0}</text><text x="170" y="136" font-size="26">${S.plan?.go&&streak()===1?'DAY':'DAYS'}</text></g><path d="M0 206h70l10-34 14 62 12-42 8 14h122l10-34 14 62 12-42 8 14h80" fill="none" stroke="#c9da12" stroke-width="4" opacity=".35"/><path class="ecg" d="M0 206h70l10-34 14 62 12-42 8 14h122l10-34 14 62 12-42 8 14h80" fill="none" stroke="#e6ff3a" stroke-width="6"/><path d="M0 0h190L60 270H0z" fill="#fff" opacity=".07"/></g></g>`,'','m-b')}
+${it(6,`<path d="M672 404h314v132H672z" fill="#2a0004" opacity=".45" transform="translate(9 9)"/><path d="M672 404h314v132H672z" style="fill:var(--pop)" stroke="#0a0607" stroke-width="3"/><path d="M672 404h314v32H672z" style="fill:var(--popbar)" stroke="#0a0607" stroke-width="3"/><g style="fill:var(--pop)" stroke="#0a0607" stroke-width="3"><path d="M888 411h18v18h-18zM917 411h18v18h-18zM946 411h18v18h-18z"/></g><path d="M950 415l10 10m0-10l-10 10" stroke="#0a0607" stroke-width="3"/>
+<text x="786" y="490" font-family="Montserrat,sans-serif" font-weight="700" font-size="50" fill="#0a0607">${big}</text><text x="786" y="516" font-family="Montserrat,sans-serif" font-weight="600" font-size="19" fill="#0a0607">${sm}</text>`,'','m-win')}
+${it(7,`<svg x="214" y="122" width="572" height="801" viewBox="0 0 760 1064"><image ${art(`nurse-${who}`)} width="760" height="1064"/><image class="shut" ${art(`wink-${who}`)} x="372" y="216" width="128" height="120"/></svg>`,'data-nurse','m-nurse')}
+${it(8,`<path d="M60 900q100-46 210-16t220-10 230 6 220-14v150q-110 30-210 4t-220 16-210-10-240 10z" fill="#2a0004" opacity=".45" transform="translate(8 9)"/><path d="M60 900q100-46 210-16t220-10 230 6 220-14v150q-110 30-210 4t-220 16-210-10-240 10z" fill="url(#teal)"/>`,'','m-cloth')}
+${it(9,im('pump',-28,655,318)+`<g transform="matrix(1.2530 -0.0579 0.0000 1.3052 97.8987 751.2691)" font-family="Montserrat,sans-serif" font-weight="700"><text x="7" y="17" font-size="13.500" fill="#ff8be0">COFFEE DRIP</text><text x="7" y="41" font-size="24" fill="#e6ff3a">125</text><text x="53" y="41" font-size="11" fill="#e6ff3a">mL/hr</text><g class="run" fill="#35d6d8"><path d="M7 46l6 3-6 3zM17 46l6 3-6 3zM27 46l6 3-6 3zM37 46l6 3-6 3zM47 46l6 3-6 3zM57 46l6 3-6 3zM67 46l6 3-6 3zM77 46l6 3-6 3z"/></g></g>`,'','m-pump')}${it(10,im('syringe',452,2,150),'','m-c')}${it(10,im('keys',178,742,420),'','m-type')}${it(11,im('bp',676,1140,108),'','m-d')}${it(11,im('floppy',806,1068,150),'','m-a')}
+${it(12,im('cup',508,712,300)+`<g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".85"><path class="st1" d="M630 706q-16-20 0-40t0-40M662 700q-16-20 0-40t0-40"/><path class="st2" d="M630 700q16-20 0-40t0-40M662 694q16-20 0-40t0-40"/></g>`,'','m-cup')}
+${it(13,`<path d="M722 616h246v262q0 26-26 26H748q-26 0-26-26z" fill="#2a0004" opacity=".45" transform="translate(11 9)"/><path d="M752 584h186l30 34v260q0 26-26 26H748q-26 0-26-26V618z" fill="#d5f1ee"/><path d="M752 584h186l30 34v260q0 26-26 26H748q-26 0-26-26V618z" fill="#35b9bb" opacity=".28"/>`)}
+<g class="spark" fill="#fff">${[[262,240,15],[724,262,18],[690,560,12],[420,170,10],[560,196,13],[318,600,12],[640,880,14],[130,1010,11]].map(([x,y,z],i)=>`<path style="--i:${i}" d="M${x} ${y-z}q${z*.14} ${z*.86} ${z} ${z}q${-z*.86} ${z*.14} ${-z} ${z}q${-z*.14} ${-z*.86} ${-z} ${-z}q${z*.86} ${-z*.14} ${z} ${-z}z"/>`).join('')}</g><g class="glow"><text class="neon" x="494" y="1141" font-size="58" letter-spacing="14" textLength="380" style="fill:var(--neonsh)">GLITTER</text><text class="neon" x="488" y="1135" font-size="58" letter-spacing="14" textLength="380">GLITTER</text><text class="neon m" x="487" y="1231" font-size="82" style="fill:var(--neonsh)">ROUNDS</text><text class="neon m" x="480" y="1224" font-size="82">ROUNDS</text></g></svg>
+<canvas id="globe" role="img" aria-label="${c} doses in the bottle this week. Tap to shake."></canvas>
+<svg class="art" viewBox="0 0 1000 1250" style="pointer-events:none" aria-hidden="true">${it(13,`<path d="M752 584h186l30 34v260q0 26-26 26H748q-26 0-26-26V618z" fill="url(#gb)" stroke="#e9fffd" stroke-opacity=".8" stroke-width="3"/><path d="M742 640v210" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".75"/><path d="M738 532h214v58H738z" fill="#c10a1c"/><path d="M738 532h214v12H738z" fill="#ff6b74"/><path d="M912 532h40v58h-40z" fill="#5a0410" opacity=".5"/><path d="${Array.from({length:17},(_,i)=>`M${749+i*12} 548v38`).join('')}" stroke="#5a0410" stroke-width="4"/>`)}${it(13,`<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M268 1097q14-6 20-14 8-8 24-8H570q88 0 98-76l6-92" stroke="#2a0004" stroke-opacity=".45" stroke-width="12" transform="translate(5 6)"/><path d="M268 1097q14-6 20-14 8-8 24-8H570q88 0 98-76l6-92" stroke="#1f49b8" stroke-width="12"/><path d="M268 1097q14-6 20-14 8-8 24-8H570q88 0 98-76l6-92" stroke="#fff" stroke-opacity=".35" stroke-width="2.500" transform="translate(-1.500 -3)"/><path class="fl-in" d="M268 1097q14-6 20-14 8-8 24-8H570q88 0 98-76l6-92" stroke="#8fb0ff" stroke-width="5" stroke-dasharray="12 24"/><path d="M272 1031q0 24 26 24H560q70 0 82-60l14-92" stroke="#2a0004" stroke-opacity=".45" stroke-width="12" transform="translate(5 6)"/><path d="M272 1031q0 24 26 24H560q70 0 82-60l14-92" stroke="#e3142a" stroke-width="12"/><path d="M272 1031q0 24 26 24H560q70 0 82-60l14-92" stroke="#fff" stroke-opacity=".35" stroke-width="2.500" transform="translate(-1.500 -3)"/><path class="fl-out" d="M272 1031q0 24 26 24H560q70 0 82-60l14-92" stroke="#ffb3bd" stroke-width="5" stroke-dasharray="12 24"/></g>${im('ecmo',-14,890,300)}<g transform="matrix(0.9884 -0.0240 0.0000 0.9933 37.1799 945.5748)" font-family="Montserrat,sans-serif" font-weight="700"><text x="6" y="14" font-size="13" fill="#ff8be0">ECMO</text><text x="6" y="38" font-size="24" fill="#e6ff3a">4.2</text><text x="45" y="38" font-size="12" fill="#e6ff3a">L/min</text><path class="hb" d="M82 4q-4-5-8 0t8 11q12-7 8-11t-8 0z" fill="#ff3b4e"/></g><g transform="matrix(0.6213 -0.0151 0.0000 0.6293 55.5352 1062.8909)"><g class="rot" fill="none" stroke="#0c4f63" stroke-width="9" stroke-linecap="round"><path d="M50 50q4-22 26-26M50 50q22 4 26 26M50 50q-4 22-26 26M50 50q-22-4-26-26"/><circle cx="50" cy="50" r="7" fill="#d0101f" stroke="none"/></g></g>`)}${it(14,im('watch',668,880,250)+`<g transform="matrix(0.4714 -0.1076 0.1210 0.4969 749.4427 984.7205)" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="700"><text x="50" y="66" font-size="44" fill="#fff">72</text><text x="50" y="98" font-size="21" fill="#ff7fd0">BPM</text></g>`,'','m-c')}${it(14,im('pager',826,920,170)+`<g transform="matrix(1.1548 0.0650 -0.1612 1.1646 863.6623 972.2971)"><text x="50" y="25" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="700" font-size="19" fill="#1d2400">COFFEE?</text></g>`,'','m-buzz')}<path class="cur" d="M954 486l0 46 11-10 8 18 9-4-8-17 15-1z" fill="#0a0607" stroke="#fff" stroke-width="3"/></svg>
+<button id="knob" data-do="crank" aria-label="Turn the capsule machine"><svg viewBox="425 8 190 200" style="inset:0;width:100%;height:100%" aria-hidden="true">${im('box',425,8,190)}<g transform="matrix(0.8881 0.0339 0.0000 0.9063 466.2586 44.3967)" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="700" font-size="15" fill="#6fe3f2"><text x="50" y="24">INSERT</text><text x="50" y="41">DOSE</text><path class="arr" d="M36 50h28v18h16L50 94 20 68h16z" fill="#e01525"/></g></svg></button></div>
+<div class="pay" id="pay"></div><p style="text-align:center"><button class="link" id="mot" data-do="motion">${moving?'Pause the motion':'Play the motion'}</button></p>`};
+let moving=true;try{moving=localStorage.gb_move!=='0'}catch{}
+const rest=()=>app.classList.toggle('still',!moving||!!sprint);
+let wt;const wink=()=>{const m=$('.scene');if(!m)return;m.classList.add('wink');clearTimeout(wt);wt=setTimeout(()=>$('.scene')?.classList.remove('wink'),1300)};
+const SAY=["You're doing beautifully.",'Coffee, lipstick, one small thing.','Your pulse says you can do this.','Rest is part of the treatment.','One dose at a time, darling.','Doctor can wait. You first.','Night shift checking in. You good?','Still up? Pick the smallest one and do that.'];
+function pay(){const p=$('#pay');if(!p)return;const c=coins(),n=price()-c,all=S.bag.caps.length>=2*NC;$('#knob').classList.toggle('on',n<=0&&!all);
+ p.innerHTML=all?'<p>All 66 charms collected. Clean bill of health.</p>':n<=0?'<button class="btn" data-do="crank">Get your capsule</button>':`<p>${n} more dose${n>1?'s':''} until your next capsule</p>`}
+const tick=(a,d,cls='',dis='')=>`<button class="ball ${cls}" style="--c:${color(a.goal)}" ${dis} data-do="tick" data-a="${esc(a.id)}" data-d="${d}" aria-pressed="${!!day(d).done[a.id]}" aria-label="${esc(a.name||'Action')}, ${fmt(d,{weekday:'long'})}"></button>`;
+const gname=a=>esc(S.plan.goals.find(g=>g.id===a.goal)?.name||'');
+function vToday(){const n=wk(now),s=score(n),st=streak(),x=day(now),list=acts().filter(a=>planned(a,now)||x.done[a.id]),left=list.filter(a=>!x.done[a.id]).length,prev=S.rev[wkDays(n-1)[0]]?.change;
+ return`<div class="today"><div class="mach">${machine()}</div><div><h1>${fmt(now,{weekday:'long',month:'long',day:'numeric'})}</h1>
+<div class="stats"><span>${n<0?`Warm-up: week 1 starts in <b>${gap(now,S.plan.start)}</b> day${gap(now,S.plan.start)>1?'s':''}`:n>11?'All 12 weeks played':`Week <b>${n+1}</b> of 12`}</span>${n>=0&&n<12?`<span><b>${s.k}/${s.p}</b> this week</span>`:''}<span><b>${st}</b> day streak</span>${shiftLine()}</div>
+${n>11?'<div class="note">You made it through the season. <a href="#season">See how it went</a>, then <a href="#plan">start the next one</a>.</div>':''}
+${prev?`<div class="note">Your change for this week: ${esc(prev)}</div>`:''}
+<div class="win" data-t="todays_doses.exe"><ul class="list">${list.map(a=>`<li class="${x.done[a.id]?'done':''}">${tick(a,now)}<span>${esc(a.name||'Untitled action')}<small>${gname(a)}</small></span></li>`).join('')}
+${extras(now).map(e=>xrow(e,now)).join('')}</ul>
+${list.length?left?'':'<p>Every dose for today is in the bottle.</p>':'<p class="soft">Nothing scheduled today. Rest counts, or add something small.</p>'}
+<form class="add" id="fextra"><input id="iextra" maxlength="120" placeholder="Add a one-off for today" aria-label="One-off task" value="${esc(draft)}"><button class="lite">Add</button></form></div>
+<div class="focus" id="focus"></div></div></div>`}
+let turningLook=false;
+async function shiftChange(byHand){const want=wantLook();if(want===look||turningLook)return;turningLook=true;look=want;
+ const urls=[...new Set($$('[data-art]').map(e=>pic(e.dataset.art)))];await Promise.all(urls.map(u=>new Promise(ok=>{const i=new Image();i.onload=i.onerror=ok;i.src=u;setTimeout(ok,4000)})));
+ const put=()=>{document.documentElement.dataset.look=look;lookIcon();$$('[data-art]').forEach(e=>e.setAttribute('href',pic(e.dataset.art)))};
+ if(calm||document.hidden||!document.startViewTransition||$('#dlg').open)put();else try{await document.startViewTransition(put).finished}catch{put()}
+ turningLook=false;if(ready)toast(byHand?(look==='day'?`Day look is on until 7 PM.`:`Night look is on until 7 AM.`):look==='day'?'Good morning. Day shift is on.':'Good evening. Night shift is on.')}
+$('#look').onclick=()=>{if(turningLook)return;const l=look==='day'?'night':'day';picked=l===(day7()?'day':'night')?null:{look:l,until:next7()};keep('gb_look',JSON.stringify(picked));popS(4);shiftChange(true)};
+document.addEventListener('visibilitychange',()=>document.hidden||shiftChange());
+setInterval(()=>{shiftChange();const c=$('#clk'),t=clock();if(c&&c.textContent!==t)c.textContent=t},5000);
+function vFocus(){rest();const f=$('#focus');if(!f)return;if(sprint){const l=Math.max(0,sprint.end-Date.now()),t=Math.ceil(l/1000);
+ if(!$('#clock'))f.innerHTML=`<h2>Focus sprint</h2><p>${esc(sprint.on||'One thing, nothing else')}</p><div class="big" id="clock" role="timer"></div><div class="track"><i id="prog"></i></div><button class="lite" data-do="quit">Stop early</button>`;
+ const c=String(t/60|0)+':'+String(t%60).padStart(2,'0');$('#clock').textContent=c;$('#prog').style.width=100-l/(sprint.m*600)+'%';document.title=c+' focus'}
+ else{const o=[...acts().filter(a=>planned(a,now)&&!day(now).done[a.id]).map(a=>a.name),...day(now).extra.filter(e=>!e.done).map(e=>e.t)].filter(Boolean),k=day(now).sprints||0;
+ f.innerHTML=`<h2>Focus sprint</h2><p style="margin:4px 0 12px">Hang up on everything else. Finish one for a golden dose.${k?` ${k} done today.`:''}</p><select id="ion" aria-label="What to focus on"><option value="">Anything</option>${o.map(t=>`<option ${t===on?'selected':''}>${esc(t)}</option>`).join('')}</select><div class="row" style="margin-top:12px">${[10,25,45].map(m=>`<button class="chip" data-do="mins" data-m="${m}" aria-pressed="${m===mins}">${m} min</button>`).join('')}<button class="btn" data-do="sprint">Start</button></div>`}}
+setInterval(()=>{const t=iso(new Date());if(t!==now){now=t;if(ready&&!app.contains(document.activeElement?.closest('input,textarea')))render(true)}
+ if(!sprint||!ready||!S.plan?.go)return;if(Date.now()>=sprint.end){const d=iso(new Date(sprint.end)),x=JSON.parse(JSON.stringify(day(d)));sprint=null;keep('gb_sprint','null');document.title='Glitter Rounds';x.sprints=(x.sprints||0)+1;saveDay(d,x);party();toast('Sprint finished. Golden dose earned!');if(view==='today'){$('#focus').innerHTML='';vFocus();sync();pay()}}else if(view==='today')vFocus()},500);
+function vWeek(){const cur=wk(now),n=weekAt??Math.min(cur,11),ds=wkDays(n),s=score(n),r=S.rev[ds[0]]||{};
+ const A=acts(true).filter(a=>ds.some(d=>planned(a,d)||day(d).done[a.id])||(!a.gone&&n>=cur));
+ return`<div class="row" style="justify-content:space-between"><div><h1>${n<0?'Warm-up week':'Week '+(n+1)}</h1><p class="soft">${fmt(ds[0],{month:'short',day:'numeric'})} to ${fmt(ds[6],{month:'short',day:'numeric'})}</p></div><div class="row"><button class="lite" data-do="wk" data-n="${n-1}" ${n<0?'disabled hidden':''}>Previous</button>${n!==Math.min(cur,11)?`<button class="lite" data-do="wk" data-n="${Math.min(cur,11)}">This week</button>`:''}<button class="lite" data-do="wk" data-n="${n+1}" ${n>=11?'hidden':''}>Next</button></div></div>
+<div class="win" data-t="vitals.exe"><div class="bar" style="--c:${s.r>=WIN?'#1f7f80':'#d92c8a'};margin:4px 0 22px"><span>${s.k} of ${s.p} planned actions done${s.p?s.r>=WIN?'. Winning week!':`. ${Math.ceil(s.p*WIN)-s.k} more makes it a winning week.`:''}</span><b>${Math.round(s.r*100)}%</b><div><i style="width:${s.r*100}%"></i></div></div>
+<div class="act" style="border:0"><span></span><div class="days">${ds.map(d=>`<b class="${d===now?'now':''}">${WD[D(d).getDay()]}<br>${D(d).getDate()}</b>`).join('')}</div></div>
+${A.map(a=>`<div class="act"><span><i class="dot" style="--c:${color(a.goal)}"></i>${esc(a.name||'Untitled action')}</span><div class="days">${ds.map(d=>tick(a,d,planned(a,d)?'':'off',d>now?'disabled':'')).join('')}</div></div>`).join('')||'<p>No actions this week. <a href="#plan">Add some to your plan</a>.</p>'}
+<p class="soft" style="margin-top:12px">Dotted circles are days you didn't plan. Doing it on one still counts toward the week.</p></div>
+<section class="win l" data-t="check_in.exe"><h2>Weekly check-in</h2><div class="three">${[['worked','What worked?'],['snag','What got in the way?'],['change','One change for next week']].map(([k,l])=>`<label>${l}<textarea id="r-${k}" data-rev="${k}" data-w="${ds[0]}" maxlength="1000">${esc(r[k])}</textarea></label>`).join('')}</div></section>`}
+/* ---------- calendar ---------- */
+/* a day's shift is saved on that day as shift:'day'|'night'|'off'; night shifts belong to the day they start */
+const SH={day:['Day shift','Day','<circle cx="10" cy="10" r="3.600" fill="currentColor"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.300 4.300l1.400 1.400M14.300 14.300l1.400 1.400M4.300 15.700l1.400-1.400M14.300 5.700l1.400-1.400"/>'],night:['Night shift','Night','<path d="M16 12A7 7 0 1 1 8 4a5.600 5.600 0 0 0 8 8z" fill="currentColor"/>'],off:['Day off','Off','<path d="M4 8h10v3a5 5 0 0 1-10 0zM14 9h1.500a1.700 1.700 0 0 1 0 3.500H14M7 5q-1-1 0-2.500M11 5q-1-1 0-2.500"/>']};
+const shi=k=>`<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SH[k][2]}</svg>`;
+const works=d=>['day','night'].includes(day(d).shift);
+function shiftLine(){const t=day(now).shift;if(SH[t]&&t!=='off')return`<span class="sline">${shi(t)}<b>${SH[t][0]}</b> today</span>`;
+ const n=Object.keys(S.days).filter(d=>d>now&&works(d)).sort()[0];return(t==='off'?`<span class="sline">${shi('off')}<b>Day off</b></span>`:'')+(n?`<span class="sline">${shi(day(n).shift)}Next shift <b>${gap(now,n)===1?'tomorrow':fmt(n,{weekday:'short',month:'short',day:'numeric'})}</b></span>`:'')}
+/* planned rings only appear inside the season (and its warm-up week) */
+const due=(a,d)=>planned(a,d)&&(d===now||wk(d)>=-1&&wk(d)<12);
+function vCal(){const sel=calD||now,mon=calM||sel.slice(0,7),first=mon+'-01',shift=n=>{const d=D(first);d.setMonth(d.getMonth()+n);return iso(d).slice(0,7)};
+ let d=plus(first,-((D(first).getDay()+6)%7));const cells=[];do{for(let i=0;i<7;i++){cells.push(d);d=plus(d,1)}}while(d.slice(0,7)===mon);
+ const cell=d=>{const x=day(d),n=wk(d),A=acts(true).filter(a=>due(a,d)||x.done[a.id]),P=A.filter(a=>due(a,d)),E=extras(d),full=d<=now&&A.length+E.length>0&&P.every(a=>x.done[a.id])&&E.every(e=>e.done),k=A.filter(a=>x.done[a.id]).length+E.filter(e=>e.done).length;
+  const dots=[...A.map(a=>[color(a.goal),x.done[a.id]]),...E.map(e=>[EXTRA,e.done]),...Array.from({length:x.sprints||0},()=>[GOLD,1])];
+  return`<button class="${d.slice(0,7)===mon?'':'out '}${d===now?'tod ':''}${full?'full':''}" data-do="cday" data-d="${d}" aria-pressed="${d===sel}" ${d===now?'aria-current="date"':''} aria-label="${fmt(d,{weekday:'long',month:'long',day:'numeric'})}${A.length+E.length?`, ${k} of ${A.length+E.length} done`:''}${SH[x.shift]?', '+SH[x.shift][0].toLowerCase():''}${E.length?', '+esc(E.map(e=>e.t).join(', ')):''}"><span class="num"><b>${D(d).getDate()}</b>${n>=0&&n<12&&gap(S.plan.start,d)%7===0?`<small>Wk ${n+1}</small>`:''}</span>${full?`<svg class="stamp" viewBox="0 0 40 40" aria-hidden="true">${H(20,20,15,'#e0106f')}</svg>`:''}<span class="dots">${dots.slice(0,6).map(([c,f])=>`<i class="${f?'f':''}" style="--c:${c}"></i>`).join('')}</span>${E.slice(0,2).map(e=>`<span class="ev ${e.done?'dn':''}">${esc(e.t)}</span>`).join('')}${E.length>2?`<span class="ev more">${E.length-2} more</span>`:''}${SH[x.shift]?`<span class="sh ${x.shift}">${shi(x.shift)}<span>${SH[x.shift][1]}</span></span>`:''}</button>`};
+ const x=day(sel),L=acts(true).filter(a=>due(a,sel)||x.done[a.id]),E=extras(sel),rel=gap(now,sel);
+ return`<div class="row" style="justify-content:space-between"><h1>${fmt(first,{month:'long',year:'numeric'})}</h1><div class="row"><button class="lite" data-do="cmon" data-m="${shift(-1)}" aria-label="Previous month">Previous</button>${mon!==now.slice(0,7)||sel!==now?'<button class="lite" data-do="cnow">Today</button>':''}<button class="lite" data-do="cmon" data-m="${shift(1)}" aria-label="Next month">Next</button></div></div>
+<div class="calgrid"><div class="win t" data-t="calendar.exe"><div class="row brush" role="group" aria-label="Mark shifts"><b>Mark shifts</b>${Object.keys(SH).map(k=>`<button class="chip sh ${k}" data-do="brush" data-k="${k}" aria-pressed="${brush===k}">${shi(k)}${SH[k][1]}</button>`).join('')}</div>
+${brush?`<p class="hint">Tap each ${{day:'day shift',night:'night shift, on the date it starts',off:'day off'}[brush]}. Tap again to clear it. <button class="link" data-do="brush" data-k="">Done</button></p>`:''}<div class="cal ${brush?'marking':''}"><div class="wdh" aria-hidden="true">${ORD.map(i=>`<b>${WD[i]}</b>`).join('')}</div><div class="cells">${cells.map(cell).join('')}</div></div>
+<p class="soft" style="margin-top:12px;font-size:14px">Filled dots are done and rings are planned. A heart means you finished everything that day.</p></div>
+<div class="win" data-t="${fmt(sel,{weekday:'long'}).toLowerCase()}.exe"><h2>${fmt(sel,{month:'long',day:'numeric'})}</h2><p class="soft" style="margin:2px 0 14px">${rel===0?'Today':rel===1?'Tomorrow':rel===-1?'Yesterday':rel>0?`In ${rel} days`:`${-rel} days ago`}${x.sprints?`, ${x.sprints} focus sprint${x.sprints>1?'s':''}`:''}</p>${SH[x.shift]?`<p class="sh tag ${x.shift}">${shi(x.shift)}${SH[x.shift][0]}</p>`:''}
+<ul class="list">${E.map(e=>xrow(e,sel)).join('')}${L.map(a=>`<li class="${x.done[a.id]?'done':''}">${tick(a,sel,'',sel>now?'disabled':'')}<span>${esc(a.name||'Untitled action')}<small>${gname(a)}</small></span></li>`).join('')}</ul>
+${E.length+L.length?sel>now?'<p class="soft" style="font-size:14px">You can check these off when the day comes.</p>':'':'<p class="soft">Nothing here yet.</p>'}
+<form id="fcal"><label for="ical">Add to this day</label><input id="ical" maxlength="120" placeholder="Dentist, birthday, dinner" value="${esc(cDraft)}"><div class="row" style="flex-wrap:nowrap;align-items:end;margin-top:10px"><label style="flex:1">Time, if it has one<input type="time" id="tcal" value="${esc(cTime)}"></label><button class="btn">Add</button></div></form></div></div>`}
+function jar(n){const s=score(n),k=Math.round(s.r*20);const cs=[];for(const g of S.plan.goals)for(let i=0;i<score(n,g.id).k;i++)cs.push(COL[g.c]);
+ let b='';for(let i=0;i<k;i++){const y=Math.floor(i/4);b+=`<circle cx="${27+(i%4)*18+(y%2?-4:4)-4}" cy="${112-y*17}" r="8.500" fill="${cs[Math.floor(i*cs.length/k)]||COL[0]}"/>`}
+ return`<svg viewBox="0 0 108 132" aria-hidden="true"><path d="M20 24h68q10 8 10 20v68q0 14-14 14H24q-14 0-14-14V44q0-12 10-20z" fill="#f1eadc"/>${b}<path d="M12 53h84" stroke="#b30f33" stroke-width="2.500" stroke-dasharray="6 5"/><rect x="16" y="8" width="76" height="17" rx="6" fill="${s.r>=WIN?'#c9da12':'#0a0607'}" stroke="#0a0607" stroke-opacity=".25"/></svg>`}
+function vSeason(){const cur=wk(now),end=plus(S.plan.start,83),win=Array.from({length:12},(_,i)=>i).filter(i=>score(i).p&&score(i).r>=WIN).length,left=gap(now,end)+1;
+ return`<h1>${cur<0?`Twelve jars to fill from ${fmt(S.plan.start,{month:'long',day:'numeric'})}`:left>0?`${left} day${left>1?'s':''} left to fill your jars`:`Season complete: ${win} winning week${win===1?'':'s'}`}</h1><p style="margin-top:8px">Fill a jar past the dashed line (80% of the plan) and its lid turns lime.</p>
+<div class="jars">${Array.from({length:12},(_,i)=>{const s=score(i);return`<button class="${i===cur?'now':''}" data-do="wk" data-n="${i}">${jar(i)}Week ${i+1}<br><span>${s.p?s.k+' of '+s.p:'No plan'}</span></button>`}).join('')}</div>
+<section class="win t" data-t="goals.exe"><h2>Your goals</h2>${goals().map(g=>{let p=0,k=0;for(let i=0;i<12;i++){const s=score(i,g.id);p+=s.p;k+=s.k}return`<div class="bar" style="--c:${COL[g.c]}"><span>${esc(g.name||'Untitled goal')}${g.why?`<br><span class="soft">${esc(g.why)}</span>`:''}</span><b>${k} of ${p}</b><div><i style="width:${p?k/p*100:0}%"></i></div></div>`}).join('')}</section>
+${S.plan.past?.length?`<section><h2>Past seasons</h2>${S.plan.past.map(p=>`<p style="margin-top:10px">${fmt(p.start,{month:'long',day:'numeric',year:'numeric'})}: ${p.win} winning weeks, ${p.done} actions done. ${esc(p.goals.join(', '))}</p>`).join('')}</section>`:''}`}
+function vShelf(){const have=new Set(S.bag.caps.map(c=>c.c)),tr=S.bag.caps.map((c,i)=>({...c,i})).filter(c=>c.t),done=PLAIN.every(c=>have.has(c)),shown=done||GILT.some(c=>have.has(c))?2*NC:NC,wall=L=>`<ul class="shelf">${L.map(c=>`<li>${critter(c,!have.has(c))}<span class="${have.has(c)?'':'soft'}" style="display:block;padding:2px 0 6px">${have.has(c)?cname(c):'Not yet'}</span></li>`).join('')}</ul>`;
+ return`<h1>${have.size} of ${shown} charms collected</h1><p style="margin-top:8px">Each capsule holds a new one, never a repeat.${done?'':' Collect all 33 to unlock the golden set.'}</p>${wall(PLAIN)}${shown>NC?`<h2 style="margin-top:28px">The golden set</h2>${wall(GILT)}`:''}
+<section class="win l" data-t="treats.exe"><h2>Treats you've won</h2>${tr.length?`<ul class="list" style="margin-top:14px">${tr.map(c=>`<li class="${c.used?'done':''}"><button class="ball" style="--c:${GOLD}" data-do="used" data-i="${c.i}" aria-pressed="${!!c.used}" aria-label="Enjoyed ${esc(c.t)}"></button><span>${esc(c.t)}</span></li>`).join('')}</ul>`:`<p style="margin-top:8px">${S.plan.treats.length?'Every third capsule hides one of your treats.':'<a href="#plan">List a few treats in your plan</a> and every third capsule will hide one.'}</p>`}</section>`}
+function vPlan(){const P=S.plan,go=P?.go,G=goals();
+ return`<h1>${go?'Your plan':'<span class="nt">Good habits for night owls</span><span class="dy">Good habits for early birds</span>'}</h1><p style="margin-top:10px;max-width:62ch">${go?'Changes apply from today on, so finished weeks keep their score.':'Pick up to three goals for the next 12 weeks. Every action you finish drops a dose in the bottle, and doses buy capsules with a surprise inside.'}</p>
+${G.length<3?`<section style="margin-top:24px"><h2>${G.length?'Add another goal':'What do you want from the next 12 weeks?'}</h2><div class="preset">${Object.keys(PRE).map(k=>`<button data-do="preset" data-k="${k}">${k}</button>`).join('')}</div></section>`:''}
+${G.map(g=>`<div class="goal win" data-t="goal.exe" style="--c:${COL[g.c]}"><div class="row" style="flex-wrap:nowrap;align-items:end"><label style="flex:1"><span><i class="dot"></i>Goal</span><input id="g-${esc(g.id)}" data-g="${esc(g.id)}" data-f="name" maxlength="120" value="${esc(g.name)}" placeholder="What will be true in 12 weeks?"></label><button class="x" data-do="delgoal" data-g="${esc(g.id)}" aria-label="Remove goal">×</button></div>
+<label style="margin:10px 0 14px">Why it matters<input id="y-${esc(g.id)}" data-g="${esc(g.id)}" data-f="why" maxlength="200" value="${esc(g.why)}" placeholder="For the days you don't feel like it"></label>
+${acts().filter(a=>a.goal===g.id).map(a=>{const ds=a.sched.at(-1).days;return`<div class="act"><input id="a-${esc(a.id)}" data-act="${esc(a.id)}" aria-label="Action" maxlength="120" value="${esc(a.name)}" placeholder="A small, repeatable action"><div class="wd">${ORD.map(i=>`<button data-do="wd" data-a="${esc(a.id)}" data-w="${i}" aria-pressed="${ds.includes(i)}">${WD[i]}</button>`).join('')}</div><button class="x" data-do="delact" data-a="${esc(a.id)}" aria-label="Remove action">×</button></div>`}).join('')}<button class="link" data-do="addact" data-g="${esc(g.id)}">Add an action</button></div>`).join('')}
+${P&&G.length?`<section class="win t" data-t="settings.exe"><h2>Week 1 starts</h2><div class="row" style="margin-top:12px"><input type="date" id="start" style="width:auto" value="${P.start}" aria-label="Start date"><button class="chip" data-do="start" data-d="${now}">Today</button><button class="chip" data-do="start" data-d="${nextMon()}">${nextMon()===now?'Monday (today)':'Next Monday'}</button>${now.slice(5,7)==='12'?`<button class="chip" data-do="start" data-d="${+now.slice(0,4)+1}-01-01">January 1</button>`:''}</div></section>
+${go?`<section><h2>Your nurse</h2><div class="row" style="margin-top:12px;gap:14px">${[['s2',SKIN,1,'Skin tone'],['h2',HAIR,0,'Hair color']].map(([k,l,d,n])=>l.map((c,i)=>`<button class="sw" style="background:${c}" data-do="look" data-k="${k}" data-i="${i}" aria-pressed="${(P.look?.[k]??d)===i}" aria-label="${n} ${i+1}"></button>`).join('')).join('<span style="width:14px"></span>')}</div></section>`:''}
+<section><h2>Treats worth working for</h2><p style="margin:6px 0 12px">Real-life rewards, one per line. Every third capsule hides one.</p><textarea id="treats" maxlength="2000" aria-label="Treats" placeholder="Fresh manicure&#10;Fancy coffee&#10;A long bath, phone off">${esc(P.treats.join('\n'))}</textarea></section>
+<section>${go?`<h2>New season</h2><p style="margin:6px 0 12px">Saves this season's result and starts 12 fresh weeks next Monday with the same goals. Your charms stay.</p><button class="lite" data-do="season">Start a new season</button>`:'<button class="btn" style="font-size:20px;padding:14px 34px" data-do="go">Start my 12 weeks</button>'}</section>`:''}${store?backupBox(go):''}`}
+const backupBox=go=>`<section><h2>${go?'Back up your planner':'Already have a planner?'}</h2><p style="margin:6px 0 12px;max-width:62ch">${go?'Your planner is saved only in this browser. Save a backup now and then, or to move to another device.':'Bring it here from a backup file.'}</p><div class="row">${go?'<button class="lite" data-do="backup">Save a backup</button>':''}<button class="lite" data-do="restore">Restore a backup</button></div></section>`;
+/* a backup file may come from anywhere, so keep only what the planner understands */
+function clean(f){if(f?.app!=='glitter-rounds'||!f.docs||typeof f.docs!=='object')return null;const o={},DAY=/^\d{4}-\d\d-\d\d$/,n=v=>Math.max(0,Math.floor(+v)||0),t=(v,m)=>String(v??'').slice(0,m),L=v=>Array.isArray(v)?v:[];
+ const p=f.docs.plan;if(!p||!DAY.test(p.start))return null;
+ o.plan={start:p.start,go:!!p.go,treats:L(p.treats).map(v=>t(v,200)),goals:L(p.goals).map(g=>({id:t(g.id,40),c:n(g.c)%3,name:t(g.name,120),why:t(g.why,200),...(g.gone?{gone:true}:{})})),
+  actions:L(p.actions).map(a=>({id:t(a.id,40),goal:t(a.goal,40),name:t(a.name,120),sched:L(a.sched).filter(s=>DAY.test(s.from)).map(s=>({from:s.from,days:L(s.days).map(n).filter(d=>d<7)})),...(a.gone?{gone:true}:{})})).filter(a=>a.sched.length),
+  past:L(p.past).filter(x=>DAY.test(x.start)).map(x=>({start:x.start,win:n(x.win),done:n(x.done),goals:L(x.goals).map(v=>t(v,120))})),look:{s2:Math.min(2,n(p.look?.s2??1)),h2:Math.min(2,n(p.look?.h2))}};
+ const b=f.docs.bag||{};o.bag={spent:+b.spent||0,caps:L(b.caps).filter(c=>n(c.c)<2*NC).map(c=>({c:n(c.c),t:c.t?t(c.t,200):null,used:!!c.used}))};
+ for(const k in f.docs){const x=f.docs[k]||{},d=k.slice(4);if(!DAY.test(d))continue;
+  if(k.startsWith('day-'))o[k]={done:Object.fromEntries(Object.keys(x.done||{}).map(a=>[t(a,40),1])),sprints:n(x.sprints),extra:L(x.extra).map(e=>({id:t(e.id,40),t:t(e.t,120),done:!!e.done,...(/^\d\d:\d\d$/.test(e.at)?{at:e.at}:{})})),...(SH[x.shift]?{shift:x.shift}:{})};
+  else if(k.startsWith('rev-'))o[k]={worked:t(x.worked,1000),snag:t(x.snag,1000),change:t(x.change,1000)}}
+ return o}
+function load(docs){store.replace(docs);S.plan=null;S.bag={caps:[],spent:0};S.days={};S.rev={};for(const k in docs)take(k,docs[k]);render()}
+const welcome=()=>`<div class="today welcome"><div class="mach">${machine()}</div><div>${vPlan()}</div></div>`;
+function demo(){key='demo';rad=19;const cs=[...COL,EXTRA,GOLD];balls=Array.from({length:24},(_,i)=>{const x=(Math.random()-.5)*150,y=(Math.random()-.5)*190;return{x,y,px:x,py:y,c:cs[i%5]}});for(let i=0;i<300;i++)step();paint();wake()}
+const V={today:vToday,week:vWeek,calendar:vCal,season:vSeason,shelf:vShelf,plan:vPlan};
+function render(quiet){if(!ready)return;const h=location.hash.slice(1);view=S.plan?.go?V[h]?h:'today':'plan';const y=scrollY;
+ const f=document.activeElement?.closest?.('[data-do]'),fk=f&&JSON.stringify(f.dataset);
+ app.innerHTML=(remote?'<div class="note">This browser is blocking saved data, so this is a try-out only. Turn off private browsing, or allow site data, to keep your planner.</div>':'')+(!S.plan?.go&&!goals().length?welcome():V[view]());
+ $$('nav a').forEach(a=>a.hash==='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('nav').style.visibility=S.plan?.go?'':'hidden';
+ cancelAnimationFrame(loop);loop=0;if(view==='today'){vFocus();sync();pay()}else if($('#globe'))demo();
+ if(fk)$$('[data-do]').find(b=>JSON.stringify(b.dataset)===fk)?.focus({preventScroll:true});
+ scrollTo(0,quiet?y:0)}
+addEventListener('hashchange',()=>{weekAt=null;calD=calM=brush=null;flush();render()});
+let tt;function toast(t,undo){const e=$('#toast');e.textContent=t;if(undo){const b=document.createElement('button');b.textContent='Undo';b.onclick=()=>{undo();e.hidden=true};e.append(b)}e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,undo?7000:3800)}
+/* ---------- actions ---------- */
+const CH=['Taken as directed.','Gorgeous work.','That counts.','Vitals looking strong.','Look at you go.','One more dose down.','Healthy habits suit you.'];
+function win(el,c,d,before){const n=count(d);popS(n-1);const r=el.getBoundingClientRect();burst(r.x+r.width/2,r.y+r.height/2,22,[c,'#fff',GOLD]);
+ const x=day(d),list=acts().filter(a=>planned(a,d)),s=score(wk(d));
+ const full=d===now&&list.length&&list.every(a=>x.done[a.id]),wkWin=wk(d)>=0&&before<WIN&&s.p&&s.r>=WIN;
+ if(wkWin){setTimeout(party,350);toast('Winning week! You passed 80%.')}else if(full&&el.dataset.do==='tick'){setTimeout(party,350);toast("Rounds complete. Today's list is done!")}else toast(CH[Math.random()*CH.length|0])}
+function toggle(el,d,c,fn){const before=score(wk(d)).r,x=JSON.parse(JSON.stringify(day(d))),onNow=fn(x);saveDay(d,x);const r=el.getBoundingClientRect(),ghost={getBoundingClientRect:()=>r,dataset:{...el.dataset}};render(true);
+ if(onNow){win(ghost,c,d,before)}else note(260,0,.1);return onNow}
+let turning=false;
+function crank(){if(turning)return;const all=S.bag.caps.length>=2*NC;if(coins()<price()||all){shake();if(!all){const n=price()-coins();toast(`${n} more dose${n>1?'s':''} to go`)}return}
+ turning=true;const k=$('#knob svg');k.style.transform='translateY(8%) scale(.92)';[0,.12,.24,.36].forEach((t,i)=>note(200+i*40,t,.07,'square',.06));shake();
+ const have=new Set(S.bag.caps.map(c=>c.c)),left=PLAIN.filter(c=>!have.has(c)),pool=left.length?left:GILT.filter(c=>!have.has(c)),c=pool[Math.random()*pool.length|0],T=S.plan.treats,third=(S.bag.caps.length+1)%3===0,
+ won={c,t:third&&T.length?T[Math.random()*T.length|0]:null,at:now,used:false};
+ S.bag={caps:[...S.bag.caps,won],spent:S.bag.spent+price()};saveBag();
+ setTimeout(()=>{turning=false;const g=$('#dlg');g.innerHTML=`<h2>Your prescription is ready</h2><button class="cap" id="open" aria-label="Open the capsule"><svg viewBox="0 0 120 120"><circle cx="60" cy="62" r="46" fill="#fff"/><path d="M14 62a46 46 0 0 1 92 0z" fill="${COL[c%3]}"/><path d="M14 62a46 46 0 0 0 92 0q-46 16-92 0z" fill="#ffd6e8"/><rect x="10" y="57" width="100" height="10" rx="5" fill="#3b0714"/><path d="M28 46q6-17 22-22" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/></svg></button><button class="btn" id="open2">Pop it open</button>`;
+ g.showModal();popS(3);$('#open').onclick=$('#open2').onclick=()=>{g.innerHTML=`<div class="pop">${critter(c)}</div><h2>${cname(c)}</h2>${won.t?`<p style="margin:10px 0;font-size:18px">It comes with a treat: <b>${esc(won.t)}</b></p>`:'<p style="margin:10px 0">A new charm for your collection.</p>'}<button class="btn" id="shut">Keep going</button>`;party();$('#shut').onclick=()=>g.close();$('#shut').focus()};pay();const kn=$('#knob svg');if(kn){kn.style.transition='none';kn.style.transform='';requestAnimationFrame(()=>kn.style.transition='')}},calm?50:800)}
+const sched=(a,days)=>{const from=now<S.plan.start||!S.plan.go?'0000-00-00':now;a.sched=[...a.sched.filter(s=>s.from<from),{from,days}]};
+const P0=()=>S.plan??={start:nextMon(),goals:[],actions:[],treats:[],past:[],go:false};
+const newAct=(goal,name,days)=>{const a={id:uid(),goal,name,sched:[]};sched(a,days);S.plan.actions.push(a);return a};
+const undoable=(msg,fn)=>{flush();const old=JSON.stringify(S.plan);fn();savePlan();render(true);toast(msg,()=>{S.plan=JSON.parse(old);savePlan();render(true)})};
+const DO={
+ tick(b){const{a,d}=b.dataset,A=acts(true).find(x=>x.id===a);if(d>now||!A)return;const c=color(A.goal);act(b,d,c,x=>x.done[a]?(delete x.done[a],false):(x.done[a]=1,true))},
+ extra(b){const d=b.dataset.d;if(d>now)return;act(b,d,EXTRA,x=>{const e=x.extra.find(e=>e.id===b.dataset.e);return e.done=!e.done})},
+ unextra(b){const d=b.dataset.d,old=JSON.stringify(day(d)),x=JSON.parse(old);x.extra=x.extra.filter(e=>e.id!==b.dataset.e);saveDay(d,x);render(true);toast('Removed',()=>{saveDay(d,JSON.parse(old));render(true)})},
+ crank,look(b){S.plan.look={...S.plan.look,[b.dataset.k]:+b.dataset.i};savePlan();render(true)},motion(b){moving=!moving;keep('gb_move',moving?1:0);b.textContent=moving?'Pause the motion':'Play the motion';rest()},mins(b){mins=+b.dataset.m;keep('gb_mins',mins);vFocus()},
+ sprint(){sprint={end:Date.now()+mins*6e4,m:mins,on};keep('gb_sprint',JSON.stringify(sprint));popS(2);vFocus()},
+ quit(){sprint=null;keep('gb_sprint','null');document.title='Glitter Rounds';$('#focus').innerHTML='';vFocus()},
+ backup(){flush();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'glitter-rounds',saved:now,docs:store.all()})],{type:'application/json'}));a.download=`glitter-rounds-backup-${now}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('Backup saved to your downloads')},
+ restore(){const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=async()=>{let d=null;try{d=clean(JSON.parse(await i.files[0].text()))}catch{}if(!d)return toast("That file isn't a planner backup");flush();const old=store.all();try{load(d)}catch{load(old);return toast("That backup didn't fit in this browser's storage")}toast('Your planner is back',()=>load(old))};i.click()},
+ brush(b){const k=b.dataset.k;brush=!k||brush===k?null:k;note(brush?620:330,0,.08);render(true)},
+ cday(b){const d=b.dataset.d;if(brush){calM??=(calD||now).slice(0,7);calD=d;const x=JSON.parse(JSON.stringify(day(d)));if(x.shift===brush)delete x.shift;else x.shift=brush;saveDay(d,x);note(x.shift?700:260,0,.09);return render(true)}
+  calD=d;calM=calD.slice(0,7);note(520,0,.07);render(true)},
+ cmon(b){calM=b.dataset.m;render(true)},
+ cnow(){calD=calM=null;render(true)},
+ wk(b){flush();weekAt=Math.max(-1,Math.min(11,+b.dataset.n));if(view!=='week'){const k=weekAt;history.replaceState(null,'','#week');weekAt=k}render(view==='week')},
+ used(b){const caps=S.bag.caps.map((c,i)=>i===+b.dataset.i?{...c,used:!c.used}:c);S.bag={...S.bag,caps};saveBag();render(true)},
+ preset(b){flush();P0();if(goals().length>2)return;const[name,as]=PRE[b.dataset.k],used=goals().map(g=>g.c),g={id:uid(),c:[0,1,2].find(i=>!used.includes(i)),name,why:''};S.plan.goals.push(g);as.forEach(([n,d])=>newAct(g.id,n,d));savePlan();popS(goals().length*2);render(true);const i=$('#g-'+g.id);i.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'});if(!name)i.focus({preventScroll:true})},
+ addact(b){const a=newAct(b.dataset.g,'',[1,3,5]);savePlan();render(true);$('#a-'+a.id).focus()},
+ delact(b){undoable('Action removed',()=>{const a=acts().find(a=>a.id===b.dataset.a);sched(a,[]);a.gone=true})},
+ delgoal(b){undoable('Goal removed',()=>{const g=goals().find(g=>g.id===b.dataset.g);g.gone=true;acts().filter(a=>a.goal===g.id).forEach(a=>{sched(a,[]);a.gone=true})})},
+ wd(b){const a=acts().find(a=>a.id===b.dataset.a),w=+b.dataset.w,ds=a.sched.at(-1).days;sched(a,ds.includes(w)?ds.filter(x=>x!==w):[...ds,w]);b.setAttribute('aria-pressed',!ds.includes(w));note(ds.includes(w)?260:520,0,.08);later('plan',savePlan)},
+ start(b){S.plan.start=b.dataset.d;$('#start').value=b.dataset.d;savePlan();popS(2)},
+ go(){flush();if(!acts().some(a=>a.name.trim()))return toast('Name at least one action first');S.plan.go=true;savePlan();location.hash='today';render();party();toast('Your season is set. First capsule costs just 3 doses.')},
+ season(b){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Yes, wrap up this season';return}
+  undoable('New season ready',()=>{const P=S.plan;let win=0,done=0;for(let i=0;i<12;i++){const s=score(i);done+=s.k;if(s.p&&s.r>=WIN)win++}P.past=[...(P.past||[]),{start:P.start,win,done,goals:goals().map(g=>g.name)}];P.start=nextMon();P.goals=goals();P.actions=acts().map(a=>({...a,sched:[{from:'0000-00-00',days:a.sched.at(-1).days}]}))})}};
+function act(b,d,c,fn){if(view==='today'){ // hold the globe still until the flying ball lands
+  hold=true;const w=toggle(b,d,c,fn);hold=false;if(w){const r=lastRect;fly({getBoundingClientRect:()=>r},c,()=>{sync();pay();wink()})}else{sync();pay()}}
+ else toggle(b,d,c,fn)}
+
+
+app.addEventListener('click',e=>{if(e.target.id==='globe')return shake();if(e.target.closest('[data-nurse]')){wink();popS(5);const L=[...SAY.slice(0,6),...(look==='day'?['Day shift checking in. You good?','Hello, sunshine. Pick the smallest one and do that.']:SAY.slice(6))];return toast(L[Math.random()*L.length|0])}const b=e.target.closest('[data-do]');if(!b)return;lastRect=b.getBoundingClientRect();DO[b.dataset.do](b)});
+app.addEventListener('submit',e=>{e.preventDefault();
+ if(e.target.id==='fcal'){const t=$('#ical').value.trim(),at=$('#tcal').value,d=calD||now;if(!t)return $('#ical').focus();addExtra(d,t,at);cDraft=cTime='';popS(3);render(true);$('#ical').focus({preventScroll:true});return toast(d>now?`Saved. It will be on your list ${gap(now,d)===1?'tomorrow':'on '+fmt(d,{weekday:'long',month:'long',day:'numeric'})}.`:'Added')}
+ const t=$('#iextra').value.trim();if(!t)return;addExtra(now,t);draft='';render(true);$('#iextra').focus({preventScroll:true})});
+app.addEventListener('keydown',e=>{const c=e.target.closest('.cal [data-do=cday]'),n={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key];if(!c||!n)return;e.preventDefault();calD=plus(c.dataset.d,n);calM=calD.slice(0,7);render(true);$(`.cal [data-d="${calD}"]`).focus({preventScroll:true})});
+app.addEventListener('input',e=>{const t=e.target,d=t.dataset;
+ if(t.id==='iextra')draft=t.value;else if(t.id==='ical')cDraft=t.value;else if(t.id==='tcal')cTime=t.value;else if(t.id==='ion')on=t.value;
+ else if(d.g){goals().find(g=>g.id===d.g)[d.f]=t.value;later('plan',savePlan)}
+ else if(d.act){acts().find(a=>a.id===d.act).name=t.value;later('plan',savePlan)}
+ else if(t.id==='treats'){S.plan.treats=t.value.split('\n').map(s=>s.trim()).filter(Boolean);later('plan',savePlan)}
+ else if(t.id==='start'&&/^20\d\d-/.test(t.value)){S.plan.start=t.value;later('plan',savePlan)}
+ else if(d.rev){S.rev[d.w]={...S.rev[d.w],[d.rev]:t.value};later('rev-'+d.w,()=>save('rev-'+d.w,S.rev[d.w]))}});
+addEventListener('resize',()=>paint());
+connect();
+}</script></body></html>
