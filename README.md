@@ -4,6 +4,7 @@ A glittery, animated 12-week planner with a nurse at the center of the collage. 
 
 - **Today, Week, Calendar, Season**: daily checklist, weekly check-in, month view with appointments and work shifts, and twelve jars to fill
 - **Charms**: 33 to collect, then a golden set
+- **Daily dose of glitter**: a short affirmation each day, in a witty, dark or sweet mood
 - **Focus sprints** of 10, 25 or 45 minutes
 - **Day and night looks** that change at 7 AM and 7 PM, with a switch in the top bar
 
